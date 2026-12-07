@@ -1,7 +1,8 @@
-const CACHE = 'caja-conducta-v4';
+const CACHE = 'caja-conducta-v5';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png','./logo.jpg',
   './fonts/barlow-condensed-latin-600-normal.woff2','./fonts/barlow-condensed-latin-700-normal.woff2','./fonts/barlow-condensed-latin-800-normal.woff2',
-  './fonts/atkinson-hyperlegible-latin-400-normal.woff2','./fonts/atkinson-hyperlegible-latin-700-normal.woff2'];
+  './fonts/atkinson-hyperlegible-latin-400-normal.woff2','./fonts/atkinson-hyperlegible-latin-700-normal.woff2',
+  './fonts/cinzel-latin-700-normal.woff2','./fonts/cinzel-latin-800-normal.woff2','./fonts/alegreya-sans-latin-400-normal.woff2','./fonts/alegreya-sans-latin-800-normal.woff2','./fonts/alegreya-sans-latin-400-italic.woff2'];
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));

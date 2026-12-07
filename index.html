@@ -14,6 +14,11 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/cinzel-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/cinzel-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/alegreya-sans-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Alegreya Sans';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/alegreya-sans-latin-400-italic.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
@@ -256,6 +261,35 @@ footer b{color:var(--text)}
 .pr-pasos4 div i{font-style:normal;font-size:12pt;color:#555;font-family:var(--body)}
 
 
+
+/* Cartas mágicas */
+.mc-pg{break-after:page;page-break-after:always;font-family:'Alegreya Sans',sans-serif}
+.mc-pg:last-child{break-after:auto}
+.mc-grid{display:grid;grid-template-columns:repeat(3,227px);grid-auto-rows:317px;justify-content:center;border-top:1px dashed #b9aa92;margin:0 auto;width:681px;border-left:1px dashed #b9aa92}
+.mc-cell{box-sizing:border-box;padding:11px 8px 7px 12px;border-right:1px dashed #b9aa92;border-bottom:1px dashed #b9aa92;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mc-card{position:relative;height:100%;box-sizing:border-box;border-radius:14px;padding:9px;border:2px solid #1d1a14;box-shadow:inset 0 0 0 2px #b8914c,inset 0 0 0 4px #1d1a14;display:flex;flex-direction:column;align-items:center}
+.mc-c{background:linear-gradient(160deg,#47706a,#2e4a45 55%,#47706a)}.mc-r{background:linear-gradient(160deg,#43609c,#2b3d66 55%,#43609c)}.mc-l{background:linear-gradient(160deg,#734a8c,#4b2f5c 55%,#734a8c)}
+.mc-art{width:100%;height:132px;flex:none;box-sizing:border-box;border-radius:10px;border:3px solid #c9a35a;box-shadow:0 0 0 2px #1d1a14;display:flex;align-items:center;justify-content:center}
+.mc-art svg{width:80px;height:80px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mc-rib{position:relative;z-index:1;margin-top:-16px;width:114%;flex:none;height:34px;box-sizing:border-box;background:linear-gradient(180deg,#ecd3a0,#c9a467 55%,#a8834a);clip-path:polygon(0 12%,100% 12%,93% 56%,100% 100%,0 100%,7% 56%);display:flex;align-items:center;justify-content:center;padding-top:4px;font-family:'Cinzel',serif;font-weight:800;font-size:14.5px;color:#fff;text-shadow:0 1px 0 #2a1d0c,1px 0 0 #2a1d0c,-1px 0 0 #2a1d0c,0 -1px 0 #2a1d0c}
+.mc-dot{position:relative;z-index:2;margin-top:-5px;width:14px;height:14px;flex:none;border-radius:50%;border:2px solid #1d1a14}
+.mc-txt{flex:1;width:100%;box-sizing:border-box;margin-top:4px;border-radius:8px;background:linear-gradient(180deg,#e6dcc6,#d6c9ad);border:3px solid #8c8676;box-shadow:0 0 0 1px #1d1a14;padding:7px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
+.mc-txt i{font-size:13px;line-height:1.2;color:#2a2118}
+.mc-txt b{font-weight:800;font-size:13.5px;line-height:1.22;color:#1a120a;text-wrap:balance}
+.mc-gem{position:absolute;top:-14px;left:-14px;width:56px;height:56px;display:flex;align-items:center;justify-content:center}
+.mc-gem::before{content:"";position:absolute;inset:8px;transform:rotate(45deg);border-radius:8px;background:linear-gradient(135deg,#8cc8ff,#3567c4 50%,#1b3c86);border:2px solid #12224a;box-shadow:inset 0 0 0 2px #b9dcff}
+.mc-gem span{position:relative;font-family:'Cinzel',serif;font-weight:800;font-size:23px;color:#fff;text-shadow:0 2px 0 #0b1530,2px 0 0 #0b1530,-2px 0 0 #0b1530,0 -2px 0 #0b1530}
+.mc-back{justify-content:center;padding:10px}
+.mc-back .in{height:100%;width:100%;box-sizing:border-box;border-radius:10px;border:3px solid #d9b56b;background:radial-gradient(circle at 50% 40%,#33467e,#1c2650 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:#f3e6c4}
+.mc-back .t{font-family:'Cinzel',serif;font-weight:800;font-size:22px;line-height:1.05}
+.mc-back .s{font-family:'Cinzel',serif;font-weight:700;font-size:11.5px;letter-spacing:.08em;line-height:1.4;color:#d6b45a}
+.mc-reg{font-family:'Alegreya Sans',sans-serif;color:#2a2118;padding:8mm 6mm}
+.mc-reg h1{font-family:'Cinzel',serif;font-size:34pt;text-align:center;margin:0 0 2mm;color:#24315c}
+.mc-reg h2{font-family:'Cinzel',serif;font-size:15pt;color:#24315c;margin:8mm 0 2mm}
+.mc-reg li{font-size:13pt;line-height:1.5}
+.mc-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:6mm}
+.mc-tiers div{border-radius:4mm;padding:4mm;text-align:center;color:#fff;font-family:'Cinzel',serif;font-weight:800;font-size:13pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.mc-tiers div b{display:block;font-size:26pt}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 </style>
 </head>
@@ -545,13 +579,19 @@ const FICHAS = [
  clave:'Gana puntos por lo que hace bien y los canjea por algo que le guste.',
  pasos:['Elige 1 o 2 conductas concretas: «empiezo la tarea», «levanto la mano».','Dale un punto cada vez que las cumpla, enseguida.','Acordad una lista de premios con su precio en puntos (5 puntos: elegir sitio).','Ve pidiendo más puntos poco a poco hasta que no haga falta.'],
  evita:['Quitar puntos ya ganados.','Premios caros o materiales.'],
- print:'puntos',tags:'economia de fichas puntos premios refuerzo motivacion',rel:['p11','p9']},
+ print:'puntos',tags:'economia de fichas puntos premios refuerzo motivacion',rel:['p11','p9','p20']},
 {id:'p19',e:'pri',t:'Seguimiento diario con la familia',ic:'clipboard',c:'blue',
  cuando:'Hay que trabajar una conducta entre el colegio y casa.',
  clave:'Una hoja sencilla que va y viene cada día hace que todos tiren en la misma dirección.',
  pasos:['Elige 2 o 3 conductas y escríbelas en la hoja.','Al final de cada sesión, marca una carita: bien, regular o mal.','La familia la firma cada día y refuerza en casa lo bueno.','Revisad juntos la semana el viernes.'],
  evita:['Usarla solo para contar lo malo.'],
- print:'seguimiento',tags:'familia seguimiento diario registro casa colaboracion',rel:['p11','p18']}
+ print:'seguimiento',tags:'familia seguimiento diario registro casa colaboracion',rel:['p11','p18']},
+{id:'p20',e:'pri',t:'Cartas mágicas de recompensa',ic:'star',c:'violet',
+ cuando:'Quieres que los puntos de la clase se canjeen por algo que motive de verdad.',
+ clave:'Los puntos se cambian por cartas con privilegios de clase: elegir sitio, 5 minutos de juego, una tarde sin deberes…',
+ pasos:['Imprime las 18 cartas con su reverso, plastifícalas y recórtalas.','Explica los tres niveles: común (10 puntos), rara (25) y legendaria (50).','Los alumnos ganan puntos con la ficha «Puntos por conducta» o con el juego del buen comportamiento.','Cuando juntan los puntos, eligen una carta de ese nivel.','Para usarla, la entregan; tú decides el momento. Después vuelve al mazo.'],
+ evita:['Quitar cartas o puntos ya ganados como castigo.','Dar cartas solo a los que siempre lo hacen bien: premia también el esfuerzo.'],
+ print:'cartas',tags:'cartas recompensas premios magia hechizos puntos gamificacion motivacion',rel:['p18','p4']}
 ];
 
 const SITUACIONES = {
@@ -570,7 +610,7 @@ const SITUACIONES = {
   {t:'Explota o se descontrola',ic:'flame',c:'red',f:['p2','p6','p5']},
   {t:'Desafía o no obedece',ic:'ban',c:'violet',f:['p1','p13','p9']},
   {t:'Contesta mal al maestro',ic:'chat',c:'violet',f:['p14','p13','p16']},
-  {t:'No quiere trabajar',ic:'filex',c:'amber',f:['p7','p18','p8']},
+  {t:'No quiere trabajar',ic:'filex',c:'amber',f:['p7','p18','p20']},
   {t:'Molesta para llamar la atención',ic:'megaphone',c:'pink',f:['p9','p14','p18']},
   {t:'No para quieto',ic:'activity',c:'orange',f:['p12','p15','p8']},
   {t:'Peleas entre compañeros',ic:'users',c:'teal',f:['p10','p16','p3']},
@@ -597,7 +637,7 @@ const FASES = {
 const FASE_DE = {i1:'actuar',i2:'prevenir',i3:'prevenir',i4:'prevenir',i5:'calmar',i6:'actuar',i7:'actuar',i8:'prevenir',
   p1:'entender',p2:'actuar',p3:'prevenir',p4:'prevenir',p5:'calmar',p6:'entender',p7:'prevenir',p8:'prevenir',p9:'prevenir',p10:'calmar',p11:'calmar',p12:'prevenir',
   i9:'calmar',i10:'prevenir',i11:'prevenir',i12:'prevenir',i13:'prevenir',i14:'prevenir',
-  p13:'prevenir',p14:'actuar',p15:'prevenir',p16:'calmar',p17:'prevenir',p18:'prevenir',p19:'entender'};
+  p13:'prevenir',p14:'actuar',p15:'prevenir',p16:'calmar',p17:'prevenir',p18:'prevenir',p19:'entender',p20:'prevenir'};
 FICHAS.forEach(f => f.fase = FASE_DE[f.id]);
 
 const $ = s => document.querySelector(s);
@@ -798,6 +838,13 @@ const IMPR = {
   <table class="alto"><tr><th style="width:16%">Día</th><th>1.ª parte</th><th>2.ª parte</th><th>3.ª parte</th><th style="width:22%">Firma familia</th></tr>
   ${['Lunes','Martes','Miércoles','Jueves','Viernes'].map(d => `<tr><td><b>${d}</b></td><td>🙂 😐 🙁</td><td>🙂 😐 🙁</td><td>🙂 😐 🙁</td><td></td></tr>`).join('')}</table>
   <p class="pr-eti">Comentario de la semana:</p><div class="pr-campo"></div><div class="pr-campo"></div>${PIE}</div>`,
+ cartas: () => `<div class="mc-pg"><div class="mc-grid">${CARTAS.slice(0,9).map(cartaHTML).join('')}</div></div>
+  <div class="mc-pg"><div class="mc-grid">${CARTAS.slice(9,18).map(cartaHTML).join('')}</div></div>
+  <div class="mc-pg"><div class="mc-grid">${REVERSO.repeat(9)}</div></div>
+  <div class="mc-pg mc-reg"><h1>Cartas Mágicas</h1><p style="text-align:center;font-size:14pt;margin:0">Academia de Magia Capitulaciones · Los buenos hechizos se ganan con buenas acciones.</p>
+  <div class="mc-tiers"><div style="background:#2e4a45">Común<b>10</b>puntos</div><div style="background:#2b3d66">Rara<b>25</b>puntos</div><div style="background:#4b2f5c">Legendaria<b>50</b>puntos</div></div>
+  <h2>Cómo se juega</h2><ol><li>Ganas puntos con buenas acciones: esforzarte, ayudar, respetar las normas.</li><li>Cuando tienes los puntos, los cambias por una carta de ese nivel.</li><li>Para usar tu hechizo, entregas la carta al maestro o la maestra.</li><li>El maestro o la maestra elige el mejor momento para usarla.</li><li>Cada carta se usa una sola vez. Después vuelve al mazo.</li><li>Los puntos ganados no se pierden.</li></ol>
+  <h2>Para imprimir</h2><ul><li>Hojas 1 y 2: las cartas. Hoja 3: el reverso. Imprime las hojas 1 y 2 y, por detrás de cada una, la hoja 3 (doble cara, volteando por el borde largo).</li><li>Al imprimir, elige «Gráficos de fondo» y escala al 100 %.</li><li>Plastifica y recorta por la línea de puntos.</li></ul></div>`,
  rueda: () => {
    const ops = ['Hablarlo','Pedir perdón','Turnarnos','Compartir','Contar a 10','Irme a calmarme','Pedir ayuda','Dejarlo pasar'];
    const cols = ['#fecaca','#fed7aa','#fef08a','#bbf7d0','#a5f3fc','#bfdbfe','#ddd6fe','#fbcfe8'];
@@ -825,6 +872,21 @@ function imprimir(clave){
 
 
 
+
+const CARTAS = [{"r": "c", "d": "M7 21v-8M17 21v-8M5 13h14M7 13V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v8", "inc": "Sedes Elige", "tit": "Elige tu sitio", "des": "Siéntate donde quieras durante una sesión.", "art": "#bfe3bf", "ink": "#2f7d3a", "g1": "#f4f4f4", "g2": "#9a9a9a", "pts": "10"}, {"r": "c", "d": "M12 20V5M5 12l7-7 7 7", "inc": "Primus Iter", "tit": "Primero en la fila", "des": "Encabezas la fila durante todo el día.", "art": "#f7d98f", "ink": "#a86a00", "g1": "#f4f4f4", "g2": "#9a9a9a", "pts": "10"}, {"r": "c", "d": "M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z", "inc": "Melodia Suavis", "tit": "Música de fondo", "des": "Eliges la música mientras la clase trabaja.", "art": "#bfe0f5", "ink": "#1f6aa8", "g1": "#f4f4f4", "g2": "#9a9a9a", "pts": "10"}, {"r": "c", "d": "M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z", "inc": "Creta Colorata", "tit": "Tiza de colores", "des": "Escribe la fecha en la pizarra con los colores que quieras.", "art": "#f6c3d6", "ink": "#b0336a", "g1": "#f4f4f4", "g2": "#9a9a9a", "pts": "10"}, {"r": "c", "d": "M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z", "inc": "Liber Liber", "tit": "Lectura libre", "des": "10 minutos para leer el libro que tú elijas.", "art": "#d9c8f2", "ink": "#6a3fb0", "g1": "#f4f4f4", "g2": "#9a9a9a", "pts": "10"}, {"r": "c", "d": "M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5zM16 8 2 22M17.5 15H9", "inc": "Pluma Magica", "tit": "Pluma mágica", "des": "Haz la tarea con el bolígrafo o los colores que prefieras.", "art": "#ffd0a8", "ink": "#c25a12", "g1": "#f4f4f4", "g2": "#9a9a9a", "pts": "10"}, {"r": "r", "d": "M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2", "inc": "Tempus Ludi", "tit": "Cinco minutos de juego", "des": "5 minutos extra para jugar a lo que quieras.", "art": "#c7ece4", "ink": "#16806e", "g1": "#5aa7f0", "g2": "#1f5fae", "pts": "25"}, {"r": "r", "d": "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10ZM9 12l2 2 4-4", "inc": "Scutum Erroris", "tit": "Escudo del error", "des": "Repite un ejercicio: solo cuenta el segundo intento.", "art": "#f3c8bd", "ink": "#b23a2a", "g1": "#5aa7f0", "g2": "#1f5fae", "pts": "25"}, {"r": "r", "d": "M2 20h20M3 7l4 5 5-7 5 7 4-5-2 11H5Z", "inc": "Cathedra Magistri", "tit": "La silla del maestro", "des": "Te sientas en la silla del maestro o la maestra una sesión.", "art": "#cfd9f5", "ink": "#2f4fb0", "g1": "#5aa7f0", "g2": "#1f5fae", "pts": "25"}, {"r": "r", "d": "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM22 6l-10 7L2 6", "inc": "Epistola Laeta", "tit": "Buenas noticias a casa", "des": "Tu familia recibe un mensaje contando lo bien que lo haces.", "art": "#bfe3bf", "ink": "#2f7d3a", "g1": "#5aa7f0", "g2": "#1f5fae", "pts": "25"}, {"r": "r", "d": "M15.5 7.5 19 4M21 2l-2 2 3 3-3.5 3.5-3-3M11.4 11.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8Z", "inc": "Clavis Auxilii", "tit": "Comodín de ayuda", "des": "Tu maestro o maestra te ayuda con una pregunta de un control.", "art": "#f7d98f", "ink": "#a86a00", "g1": "#5aa7f0", "g2": "#1f5fae", "pts": "25"}, {"r": "r", "d": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01", "inc": "Ludus Electus", "tit": "Tú eliges el juego", "des": "Eliges el juego de la próxima actividad del grupo.", "art": "#bfe0f5", "ink": "#1f6aa8", "g1": "#5aa7f0", "g2": "#1f5fae", "pts": "25"}, {"r": "l", "d": "M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4M19 17V5a2 2 0 0 0-2-2H4", "inc": "Magister Dies", "tit": "Maestro por un rato", "des": "Explicas una parte de la clase a tus compañeros.", "art": "#f6c3d6", "ink": "#b0336a", "g1": "#ffb347", "g2": "#c46a00", "pts": "50"}, {"r": "l", "d": "M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2", "inc": "Ventus Pensorum", "tit": "Una tarde sin deberes", "des": "Esa tarde no tienes deberes.", "art": "#d9c8f2", "ink": "#6a3fb0", "g1": "#ffb347", "g2": "#c46a00", "pts": "50"}, {"r": "l", "d": "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01Z", "inc": "Stella Mensis", "tit": "Estrella del mes", "des": "Tu nombre y tu dibujo en el cartel de la clase.", "art": "#ffd0a8", "ink": "#c25a12", "g1": "#ffb347", "g2": "#c46a00", "pts": "50"}, {"r": "l", "d": "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9ZM5 3v4M3 5h4M19 17v4M17 19h4", "inc": "Magia Communis", "tit": "Hechizo para todos", "des": "Toda la clase gana 10 minutos de juego.", "art": "#c7ece4", "ink": "#16806e", "g1": "#ffb347", "g2": "#c46a00", "pts": "50"}, {"r": "l", "d": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75", "inc": "Comes Electus", "tit": "Compañero elegido", "des": "Eliges con quién trabajar en la próxima actividad.", "art": "#f3c8bd", "ink": "#b23a2a", "g1": "#ffb347", "g2": "#c46a00", "pts": "50"}, {"r": "l", "d": "M11 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM17 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM8 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM20 11a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM12 12c-3 0-6 4-6 7 0 1.5 1.5 2 3 2h6c1.5 0 3-.5 3-2 0-3-3-7-6-7Z", "inc": "Custos Animalis", "tit": "Guardián de la mascota", "des": "Cuidas la mascota de peluche de la clase durante un día.", "art": "#cfd9f5", "ink": "#2f4fb0", "g1": "#ffb347", "g2": "#c46a00", "pts": "50"}];
+function cartaHTML(c){
+  return `<div class="mc-cell"><div class="mc-card mc-${c.r}">
+    <div class="mc-art" style="background:radial-gradient(circle at 50% 40%,#fff 0%,${c.art} 70%);color:${c.ink}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${c.d}"/></svg></div>
+    <div class="mc-rib">${c.inc}</div>
+    <div class="mc-dot" style="background:radial-gradient(circle at 35% 30%,#fff 0%,${c.g1} 45%,${c.g2} 100%)"></div>
+    <div class="mc-txt"><i>${c.tit}</i><b>${c.des}</b></div>
+    <div class="mc-gem"><span>${c.pts}</span></div>
+  </div></div>`;
+}
+const REVERSO = `<div class="mc-cell"><div class="mc-card mc-c mc-back"><div class="in">
+  <svg viewBox="0 0 64 64" width="92" height="92" fill="none" stroke="#d6b45a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="23" stroke-dasharray="2 4"/><path d="M38 14a14 14 0 1 0 12 20 11 11 0 1 1-12-20Z"/><path d="M20 46 40 22"/><path d="M42 16l1.4 3.6L47 21l-3.6 1.4L42 26l-1.4-3.6L37 21l3.6-1.4Z"/></svg>
+  <div class="t">Carta<br>Mágica</div><div class="s">Academia de Magia<br>Capitulaciones</div></div></div></div>`;
+
 /* ===== Events ===== */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-go],[data-print],.seg button');
@@ -849,7 +911,7 @@ $('#btnInstalar').onclick = async () => { if (!promptInst) return; promptInst.pr
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 ponEtapa(ETAPA); render();
-if (!store.get('cc-nov-2')) { store.set('cc-nov-2','1'); setTimeout(() => toast('Novedad: 13 fichas nuevas y 5 situaciones más'), 900); }
+if (!store.get('cc-nov-3')) { store.set('cc-nov-3','1'); setTimeout(() => toast('Novedad: cartas mágicas de recompensa para imprimir'), 900); }
 </script>
 </body>
 </html>
