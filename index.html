@@ -74,8 +74,8 @@ a{color:var(--entender);text-underline-offset:3px}
 .k-crisis .ico{font-size:1.3rem}
 
 .controls{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px 0 18px;align-items:center}
-.seg{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--ink-2);border-radius:13px;padding:4px;border:1px solid rgba(255,255,255,.1)}
-.seg button{border:0;background:transparent;color:var(--on-ink-2);border-radius:10px;height:44px;padding:0 18px;font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:.02em;transition:background .25s var(--ease),color .25s}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr 1fr;background:var(--ink-2);border-radius:13px;padding:4px;border:1px solid rgba(255,255,255,.1)}
+.seg button{white-space:nowrap;border:0;background:transparent;color:var(--on-ink-2);border-radius:10px;height:44px;padding:0 18px;font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:.02em;transition:background .25s var(--ease),color .25s}
 .seg button[aria-selected="true"]{background:var(--on-ink);color:var(--ink)}
 .busca{position:relative}
 .busca .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1.2rem;color:#7d8aa5;pointer-events:none}
@@ -328,6 +328,7 @@ footer b{color:var(--text)}
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
   <symbol id="i-shell" viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0Z"/><path d="M12 8v9"/><path d="M7.5 9.5 9 17"/><path d="M16.5 9.5 15 17"/><path d="M21 17h1.5a1.5 1.5 0 0 0 0-3H21"/></symbol>
@@ -355,6 +356,7 @@ footer b{color:var(--text)}
       <div class="seg" role="tablist" aria-label="Etapa">
         <button role="tab" data-e="inf">Infantil</button>
         <button role="tab" data-e="pri">Primaria</button>
+        <button role="tab" data-e="ac">Convivencia</button>
       </div>
       <label class="busca"><span class="sr">Buscar</span><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" placeholder="Busca: pega, rabieta, ruido, peleas…"></label>
     </div>
@@ -591,7 +593,82 @@ const FICHAS = [
  clave:'Los puntos se cambian por cartas con privilegios de clase: elegir sitio, 5 minutos de juego, una tarde sin deberes…',
  pasos:['Imprime las 18 cartas con su reverso, plastifícalas y recórtalas.','Explica los tres niveles: común (10 puntos), rara (25) y legendaria (50).','Los alumnos ganan puntos con la ficha «Puntos por conducta» o con el juego del buen comportamiento.','Cuando juntan los puntos, eligen una carta de ese nivel.','Para usarla, la entregan; tú decides el momento. Después vuelve al mazo.'],
  evita:['Quitar cartas o puntos ya ganados como castigo.','Dar cartas solo a los que siempre lo hacen bien: premia también el esfuerzo.'],
- print:'cartas',tags:'cartas recompensas premios magia hechizos puntos gamificacion motivacion',rel:['p18','p4']}
+ print:'cartas',tags:'cartas recompensas premios magia hechizos puntos gamificacion motivacion',rel:['p18','p4']},
+/* ---------- AULA DE CONVIVENCIA ---------- */
+{id:'ac1',e:'ac',t:'Cómo es una sesión (30 minutos)',ic:'clock',c:'blue',
+ cuando:'Cada recreo que el aula está abierta.',
+ clave:'Siempre la misma estructura: calmarse, hablar de lo que pasó, aprender algo y salir con un compromiso.',
+ pasos:['Llegada y calma (5 min): respirar, agua, ver en qué color del termómetro está.','Conversación restaurativa (10 min): qué pasó y a quién afectó, con las preguntas restaurativas.','Habilidad o juego (10 min): una tarjeta «¿Qué harías si…?» o un juego de turnos o cooperación.','Compromiso (5 min): una sola cosa concreta para el próximo recreo.','Si da tiempo y está tranquilo, sale los últimos minutos al patio.'],
+ evita:['Que sea un rato de copiar o de estar callado sin más.','Sermones largos: hablan más ellos que el adulto.'],
+ tags:'sesion estructura aula convivencia recreo organizacion',rel:['ac2','ac3','ac8']},
+{id:'ac2',e:'ac',t:'Llegada y calma',ic:'heart',c:'teal',
+ cuando:'Llega enfadado, llorando o muy nervioso del patio.',
+ clave:'Nadie reflexiona con el enfado en rojo: primero se baja, luego se habla.',
+ pasos:['Recíbelo con calma y pocas palabras: «Aquí estás bien. Primero respiramos».','Ofrece agua y un sitio tranquilo.','Respiración del globo o de la flor y la vela, 5 veces.','Pregunta en qué color del termómetro está. Si sigue en rojo o naranja, espera.'],
+ evita:['Preguntar «¿por qué lo has hecho?» nada más llegar.'],
+ frase:'Aquí estás bien. Primero respiramos y luego hablamos.',
+ print:'termometro',tags:'calma enfadado nervioso llegada respiracion',rel:['ac3','p5']},
+{id:'ac3',e:'ac',t:'Preguntas restaurativas',ic:'chat',c:'teal',
+ cuando:'Ya está tranquilo y hay que hablar de lo que pasó.',
+ clave:'No se busca un culpable, sino que entienda a quién ha afectado y cómo arreglarlo.',
+ pasos:['¿Qué ha pasado?','¿Qué pensabas y cómo te sentías en ese momento?','¿A quién le ha afectado? ¿Cómo crees que se siente?','¿Qué piensas ahora de lo que pasó?','¿Qué puedes hacer para arreglarlo? Y si vuelve a pasar, ¿qué harás?'],
+ evita:['Convertirlo en un interrogatorio o un juicio.','Preguntar «¿por qué?»: suele llevar a excusas.'],
+ frase:'No busco culpables. Quiero entender qué pasó y cómo lo arreglamos.',
+ print:'reflexion',tags:'restaurativas preguntas reflexion conflicto pelea dialogo',rel:['ac4','p16']},
+{id:'ac4',e:'ac',t:'Reparar el daño',ic:'hand',c:'teal',
+ cuando:'Ha hecho daño a un compañero o a algo del centro.',
+ clave:'Reparar enseña más que castigar: lo elige él, con ayuda.',
+ pasos:['Pregunta al compañero afectado qué necesita (si quiere participar).','Opciones: pedir perdón de verdad, ayudarle en algo, una carta o un dibujo, arreglar o reponer lo roto.','Si los dos quieren, un encuentro corto para cerrar el conflicto.','Comprueba en los días siguientes que se cumple.'],
+ evita:['Obligar a pedir perdón delante de todos.','Juntarlos si el afectado no quiere o tiene miedo.'],
+ tags:'reparar perdon daño compañero acuerdo mediacion',rel:['ac3','p10']},
+{id:'ac5',e:'ac',t:'Tarjetas «¿Qué harías si…?»',ic:'card',c:'green',
+ cuando:'Para practicar cómo resolver los conflictos típicos del patio.',
+ clave:'Practicar en frío lo que en el patio sale en caliente.',
+ pasos:['Saca una tarjeta con una situación del patio.','Busca con él al menos 3 respuestas posibles.','Elegid la mejor y pensad qué pasaría después.','Si hay varios alumnos, que lo representen en una escena corta.'],
+ evita:['Dar tú la respuesta correcta antes de que piense.'],
+ print:'quehariassi',tags:'habilidades sociales patio situaciones practicar juego tarjetas',rel:['ac6','p10']},
+{id:'ac6',e:'ac',t:'Juegos de turnos y normas',ic:'dice',c:'green',
+ cuando:'Hay varios alumnos o queda tiempo después de hablar.',
+ clave:'Los juegos de mesa enseñan justo lo que falla en el recreo: esperar, perder y respetar normas.',
+ pasos:['Elige juegos cortos: Uno, Dobble, Jenga, Conecta 4, Lince, Story Cubes.','Antes de empezar, repasad 2 normas: esperar mi turno y aceptar si pierdo.','Para un momento cuando alguien pierda y celebrad que lo acepta bien.','Al final, una pregunta: «¿Qué ha sido lo más difícil?».'],
+ evita:['Juegos largos o muy competitivos.'],
+ tags:'juegos mesa turnos perder normas grupo varios',rel:['ac7','ac5']},
+{id:'ac7',e:'ac',t:'Retos de cooperación en pareja',ic:'users',c:'green',
+ cuando:'Vienen dos alumnos que han tenido un conflicto, o un grupo pequeño.',
+ clave:'Un reto que solo se consigue juntos obliga a hablar y ponerse de acuerdo.',
+ pasos:['Construcción con un único set de piezas para los dos.','Torre de vasos: subirla entre los dos sin hablar, solo con gestos.','Dibujo a dos manos: un lápiz y los dos lo sujetan.','Al terminar: «¿Qué os ha ayudado a conseguirlo?».'],
+ evita:['Juntarlos si el conflicto ha sido grave o hay miedo.'],
+ tags:'cooperacion pareja reto juego conflicto grupo',rel:['ac6','ac4']},
+{id:'ac8',e:'ac',t:'Compromiso y vuelta al patio',ic:'check',c:'blue',
+ cuando:'Al final de cada sesión.',
+ clave:'Un solo compromiso, concreto y fácil de cumplir mañana.',
+ pasos:['Ayúdale a elegir una cosa concreta: «Si me quitan el balón, aviso al profe».','Que lo escriba o lo dibuje en la tarjeta de compromiso.','Díselo a quien vigila el patio.','Al día siguiente, pregúntale cómo le ha ido y felicítale si lo cumple.'],
+ evita:['Compromisos vagos como «me portaré bien».'],
+ print:'compromiso',tags:'compromiso salida patio acuerdo',rel:['ac1','ac10']},
+{id:'ac9',e:'ac',t:'Registro y seguimiento',ic:'clipboard',c:'blue',
+ cuando:'Cada vez que un alumno pasa por el aula.',
+ clave:'El registro dice quién necesita algo más que el aula.',
+ pasos:['Apunta: fecha, alumno, curso, motivo, qué se hizo y el compromiso.','Si un alumno viene 3 veces o más en un mes, avisa a su tutor o tutora.','Con él, haced un plan: registro ABC, seguimiento diario con la familia o adulto de referencia.','Si sigue igual, coméntalo con el equipo directivo y el EOE.'],
+ evita:['Que el aula sea siempre la respuesta para el mismo alumno.'],
+ print:'registroac',tags:'registro seguimiento repite muchas veces datos',rel:['ac10','p1','p19']},
+{id:'ac10',e:'ac',t:'Saludo y despedida diaria',ic:'sun',c:'green',
+ cuando:'Un alumno pasa por el aula muy a menudo.',
+ clave:'Un adulto de referencia lo saluda cada mañana y revisa con él el día. Es de lo que mejor funciona según los estudios.',
+ pasos:['Elige un adulto con el que se lleve bien.','Por la mañana: saludo, revisar 2 objetivos y darle su hoja de seguimiento.','Durante el día, el maestro marca en la hoja cómo va cada parte.','A la salida: revisar juntos, felicitar lo bueno y llevarla a casa.'],
+ evita:['Usar la hoja solo para apuntar lo malo.'],
+ print:'seguimiento',tags:'seguimiento diario adulto referencia repite cico',rel:['ac9','p19','p13']},
+{id:'ac11',e:'ac',t:'Ir de forma voluntaria',ic:'door',c:'violet',
+ cuando:'Un alumno lo pasa mal en el patio (se queda solo, se agobia, tiene conflictos).',
+ clave:'Si también se puede ir porque uno lo necesita, el aula deja de ser un castigo.',
+ pasos:['Explica a la clase que el aula también es un sitio tranquilo para quien lo necesite.','El alumno puede pedirlo a su tutor o tutora.','Allí hace algo agradable: juego de mesa, dibujo, lectura o ayudar en algo.','Si alguien la pide a menudo, investiga qué le pasa en el patio.'],
+ evita:['Que se convierta en un sitio para no salir nunca al patio.'],
+ tags:'voluntario solo agobio tranquilo patio refugio',rel:['ac6','p17']},
+{id:'ac12',e:'ac',t:'Lo que dice la normativa',ic:'file',c:'blue',
+ cuando:'Para organizar el aula en el Plan de Convivencia.',
+ clave:'En Andalucía la regula la Orden de 20 de junio de 2011 (artículo 8): atención educativa, no solo vigilar.',
+ pasos:['El Plan de Convivencia debe recoger sus normas: criterios para enviar alumnado, profesorado, horario, lugar y material.','Debe incluir actuaciones que ayuden al alumno a reflexionar y a reconocer su responsabilidad.','Se implica al tutor o tutora y al Equipo de Orientación.','Si se usa como corrección, decide la dirección con audiencia a la familia y se registra en Séneca.','Por sí sola no reduce los conflictos: funciona si va unida a prevención (recreos organizados, seguimiento).'],
+ tags:'normativa orden 2011 plan de convivencia seneca legal',rel:['ac1','ac9']}
+
 ];
 
 const SITUACIONES = {
@@ -617,6 +694,16 @@ const SITUACIONES = {
   {t:'Problemas en el recreo',ic:'sun',c:'green',f:['p17','p10','p16']},
   {t:'La clase entera alborotada',ic:'volume',c:'blue',f:['p4','p3','p12']},
   {t:'Es muy impulsivo',ic:'zap',c:'green',f:['p8','p6','p7']}
+ ],
+ ac:[
+  {t:'Llega muy alterado',ic:'flame',c:'red',f:['ac2','ac3','ac8']},
+  {t:'Viene por una pelea',ic:'users',c:'teal',f:['ac3','ac4','ac7']},
+  {t:'Es la primera vez',ic:'door',c:'blue',f:['ac1','ac3','ac8']},
+  {t:'Viene muchas veces',ic:'clipboard',c:'blue',f:['ac9','ac10','p1']},
+  {t:'Hay varios a la vez',ic:'dice',c:'green',f:['ac6','ac7','ac5']},
+  {t:'Viene porque lo necesita',ic:'heart',c:'violet',f:['ac11','ac6']},
+  {t:'Qué hacemos hoy',ic:'card',c:'green',f:['ac5','ac6','ac7']},
+  {t:'Organizar el aula',ic:'file',c:'blue',f:['ac12','ac1','ac9']}
  ]
 };
 
@@ -637,7 +724,8 @@ const FASES = {
 const FASE_DE = {i1:'actuar',i2:'prevenir',i3:'prevenir',i4:'prevenir',i5:'calmar',i6:'actuar',i7:'actuar',i8:'prevenir',
   p1:'entender',p2:'actuar',p3:'prevenir',p4:'prevenir',p5:'calmar',p6:'entender',p7:'prevenir',p8:'prevenir',p9:'prevenir',p10:'calmar',p11:'calmar',p12:'prevenir',
   i9:'calmar',i10:'prevenir',i11:'prevenir',i12:'prevenir',i13:'prevenir',i14:'prevenir',
-  p13:'prevenir',p14:'actuar',p15:'prevenir',p16:'calmar',p17:'prevenir',p18:'prevenir',p19:'entender',p20:'prevenir'};
+  p13:'prevenir',p14:'actuar',p15:'prevenir',p16:'calmar',p17:'prevenir',p18:'prevenir',p19:'entender',p20:'prevenir',
+  ac1:'actuar',ac2:'calmar',ac3:'calmar',ac4:'calmar',ac5:'prevenir',ac6:'prevenir',ac7:'prevenir',ac8:'calmar',ac9:'entender',ac10:'entender',ac11:'prevenir',ac12:'entender'};
 FICHAS.forEach(f => f.fase = FASE_DE[f.id]);
 
 const $ = s => document.querySelector(s);
@@ -650,8 +738,8 @@ const fv = fase => { const F = FASES[fase]; return `--fc:${F.c};--ft:${F.t}`; };
 const store = { get:k => { try { return localStorage.getItem(k); } catch(e){ return null; } }, set:(k,v) => { try { localStorage.setItem(k,v); } catch(e){} } };
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = 'none', 4200); }
 
-let ETAPA = store.get('cc-etapa') === 'inf' ? 'inf' : 'pri';
-const nomEtapa = e => e === 'inf' ? 'Infantil' : 'Primaria';
+let ETAPA = ['inf','pri','ac'].includes(store.get('cc-etapa')) ? store.get('cc-etapa') : 'pri';
+const nomEtapa = e => e === 'inf' ? 'Infantil' : e === 'ac' ? 'Aula de convivencia' : 'Primaria';
 
 function strip(fase, labels){
   const k = FASES[fase].i;
@@ -672,7 +760,7 @@ function vInicio(){
   const lista = FICHAS.filter(f => f.e === ETAPA);
   const grupos = Object.keys(FASES).map(k => [k, lista.filter(f => f.fase === k)]).filter(([,l]) => l.length);
   return `
-  <h2 class="t">¿Qué está pasando?<small>Toca la situación y verás qué probar primero.</small></h2>
+  <h2 class="t">${ETAPA==='ac' ? 'Aula de convivencia' : '¿Qué está pasando?'}<small>${ETAPA==='ac' ? 'Recreo de 12:00 a 12:30. Toca lo que pasa hoy y verás qué hacer.' : 'Toca la situación y verás qué probar primero.'}</small></h2>
   <div class="keys">${sit.map((s,i) => { const f = byId(s.f[0]); return `
     <button class="key dealt" style="${fv(f.fase)};animation-delay:${i*35}ms" data-fase="${FASES[f.fase].n}" data-go="s/${i}">
       <span class="ki">${icon(s.ic)}</span><b>${esc(s.t)}</b>
@@ -838,6 +926,15 @@ const IMPR = {
   <table class="alto"><tr><th style="width:16%">Día</th><th>1.ª parte</th><th>2.ª parte</th><th>3.ª parte</th><th style="width:22%">Firma familia</th></tr>
   ${['Lunes','Martes','Miércoles','Jueves','Viernes'].map(d => `<tr><td><b>${d}</b></td><td>🙂 😐 🙁</td><td>🙂 😐 🙁</td><td>🙂 😐 🙁</td><td></td></tr>`).join('')}</table>
   <p class="pr-eti">Comentario de la semana:</p><div class="pr-campo"></div><div class="pr-campo"></div>${PIE}</div>`,
+ quehariassi: () => `<div class="pr"><h1>¿Qué harías si…?</h1><p class="pr-sub">Recorta las tarjetas. Para cada una, piensa al menos 3 cosas que podrías hacer.</p>
+  <div class="pr-agenda" style="grid-template-columns:repeat(3,1fr)">${['Me quitan el balón en mitad del partido.','No me dejan jugar con ellos.','Alguien me insulta.','Me empujan en la fila.','Pierdo y el otro equipo se burla de mí.','Mi amigo se va a jugar con otros.','Alguien dice una mentira sobre mí.','Veo que se ríen de un compañero.','Quiero un juego y no me lo dejan.','Me dan un balonazo.','Un compañero hace trampas.','Me siento solo en el recreo.']
+   .map((t,i) => `<div style="height:52mm;justify-content:center;text-align:center;border-style:dashed;color:#222;font-size:13pt;font-family:var(--display);font-weight:700;padding:5mm"><span style="font-size:22pt;color:#1d7348">${i+1}</span>${t}<i style="font-family:var(--body);font-style:normal;font-weight:400;font-size:9.5pt;color:#555;margin-top:3mm">¿Qué podrías hacer?</i></div>`).join('')}</div>${PIE}</div>`,
+ compromiso: () => `<div class="pr"><h1>Mi compromiso</h1><p class="pr-sub">Recorta una tarjeta para cada alumno.</p>
+  <div class="pr-dos" style="grid-template-columns:1fr 1fr;gap:6mm">${Array(4).fill(`<div style="height:106mm;font-size:15pt;padding:6mm;align-items:stretch;border-style:dashed;text-align:left"><b style="text-align:center;font-size:18pt">Mi compromiso para el recreo</b><span style="font-family:var(--body);font-size:11pt;margin-top:4mm">Nombre: __________________</span><span style="font-family:var(--body);font-size:11pt;margin-top:3mm">Fecha: ___________</span><span style="font-family:var(--body);font-size:11pt;margin-top:4mm">Mañana, si pasa algo, yo voy a…</span><span style="flex:1;border:1.5px solid #999;border-radius:3mm;margin-top:2mm"></span><span style="font-family:var(--body);font-size:11pt;margin-top:3mm">¿Lo he cumplido? &nbsp; 🙂 &nbsp; 😐 &nbsp; 🙁</span></div>`).join('')}</div>${PIE}</div>`,
+ registroac: () => `<div class="pr"><h1 style="font-size:22pt">Registro del aula de convivencia</h1><p class="pr-sub">Mes: ______________ &nbsp; Responsable: ______________________</p>
+  <table class="alto" style="font-size:10pt"><tr><th style="width:11%">Fecha</th><th style="width:20%">Alumno/a y curso</th><th style="width:22%">Motivo</th><th>Qué hicimos</th><th style="width:20%">Compromiso</th></tr>
+  ${Array(9).fill('<tr><td style="height:17mm"></td><td></td><td></td><td></td><td></td></tr>').join('')}</table>
+  <p class="pr-eti" style="font-size:10.5pt">Si un alumno viene 3 veces o más en un mes, avisa a su tutor o tutora y valorad un plan de seguimiento.</p>${PIE}</div>`,
  cartas: () => `<div class="mc-pg"><div class="mc-grid">${CARTAS.slice(0,9).map(cartaHTML).join('')}</div></div>
   <div class="mc-pg"><div class="mc-grid">${CARTAS.slice(9,18).map(cartaHTML).join('')}</div></div>
   <div class="mc-pg"><div class="mc-grid">${REVERSO.repeat(9)}</div></div>
@@ -911,7 +1008,7 @@ $('#btnInstalar').onclick = async () => { if (!promptInst) return; promptInst.pr
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 ponEtapa(ETAPA); render();
-if (!store.get('cc-nov-3')) { store.set('cc-nov-3','1'); setTimeout(() => toast('Novedad: cartas mágicas de recompensa para imprimir'), 900); }
+if (!store.get('cc-nov-4')) { store.set('cc-nov-4','1'); setTimeout(() => toast('Novedad: nuevo apartado Aula de convivencia'), 900); }
 </script>
 </body>
 </html>
