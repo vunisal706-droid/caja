@@ -296,6 +296,16 @@ footer b{color:var(--text)}
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-shell" viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0Z"/><path d="M12 8v9"/><path d="M7.5 9.5 9 17"/><path d="M16.5 9.5 15 17"/><path d="M21 17h1.5a1.5 1.5 0 0 0 0-3H21"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.56v16.16a1 1 0 0 1-1.24.97L5 20V5.56a2 2 0 0 1 1.52-1.94l4-1A2 2 0 0 1 13 4.56Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h4"/></symbol>
 </svg>
 
 <header class="shell">
@@ -458,25 +468,113 @@ const FICHAS = [
  clave:'El movimiento organizado ayuda a concentrarse.',
  pasos:['Cada 20-25 minutos, 2 minutos de pausa.','Estiramientos, respiración del globo o «Simón dice» en voz baja.','Termina siempre con respiración lenta.','Encarga recados a quien no para quieto: repartir, borrar la pizarra.'],
  evita:['Quitar el recreo como castigo.'],
- tags:'movimiento inquieto no para quieto hiperactivo tdah',rel:['p4','p8']}
+ tags:'movimiento inquieto no para quieto hiperactivo tdah',rel:['p4','p8']},
+/* ---------- AMPLIACIÓN ---------- */
+{id:'i9',e:'inf',t:'La técnica de la tortuga',ic:'shell',c:'teal',
+ cuando:'Se enfada rápido y pega o grita sin pensar.',
+ clave:'Como la tortuga, se mete en su caparazón para calmarse antes de actuar.',
+ pasos:['Cuenta el cuento de la tortuga que se mete en su concha cuando se enfada.','Practicad el gesto todos juntos: brazos cruzados, cabeza baja, respirar 3 veces.','Cuando veas que empieza a enfadarse, di «¡Tortuga!» en voz baja.','Al salir del caparazón, le ayudas a decir qué le pasa.','Felicítale cada vez que lo haga, aunque le hayas ayudado tú.'],
+ evita:['Enseñarla solo cuando ya está muy alterado.'],
+ frase:'¡Tortuga! Nos metemos en el caparazón y respiramos.',
+ print:'tortuga',tags:'enfado autocontrol calma pegar impulsivo tortuga',rel:['i5','i7']},
+{id:'i10',e:'inf',t:'Transiciones con aviso y canción',ic:'music',c:'blue',
+ cuando:'Se descontrolan al cambiar de actividad (recoger, salir, entrar).',
+ clave:'Avisa antes y usa siempre la misma señal: el cambio deja de pillarles por sorpresa.',
+ pasos:['Avisa unos minutos antes: «Cuando acabe la arena, recogemos».','Usa siempre la misma señal: una canción, una campanita o una palmada.','Da a cada uno una tarea concreta en el cambio (llevar los cuentos, poner las sillas).','Felicita al grupo cuando el cambio sale bien.'],
+ evita:['Cambiar de actividad de golpe.','Dar todas las órdenes a la vez.'],
+ tags:'cambios recoger fila salir transicion cancion rutina',rel:['i2','i3']},
+{id:'i11',e:'inf',t:'Esperar el turno',ic:'hourglass',c:'amber',
+ cuando:'Le quita las cosas a los demás o no sabe esperar.',
+ clave:'Esperar se aprende cuando se ve cuánto falta.',
+ pasos:['Usa un reloj de arena o un temporizador visual para los turnos.','Da un objeto de turno: quien lo tiene, habla o juega.','Practica esperar en juegos cortos y divertidos.','Dile qué puede hacer mientras espera: mirar, contar, ayudar.'],
+ evita:['Esperas largas sin nada que hacer.'],
+ frase:'Ahora le toca a Ana. Cuando acabe la arena, te toca a ti.',
+ tags:'turno esperar quitar juguetes compartir impaciencia',rel:['i6','i4']},
+{id:'i12',e:'inf',t:'Encargados y ayudante del día',ic:'badge',c:'green',
+ cuando:'Hay niños que solo destacan cuando se portan mal.',
+ clave:'Una responsabilidad le da un papel positivo en la clase.',
+ pasos:['Haz un panel de encargos con fotos o pictogramas: luces, agua, reparto, calendario.','Rota los encargos para que pasen todos.','Dale un encargo al niño que más lo necesita en el momento difícil del día.','Agradécele en público lo bien que lo ha hecho.'],
+ evita:['Quitarle el encargo como castigo.'],
+ tags:'responsabilidad encargado ayudante autoestima atencion',rel:['i4']},
+{id:'i13',e:'inf',t:'Entradas con llanto',ic:'door',c:'violet',
+ cuando:'Llora o no quiere separarse de la familia al entrar.',
+ clave:'Despedida corta, siempre igual, y algo que le guste esperándole dentro.',
+ pasos:['Pide a la familia una despedida breve y siempre igual (un beso, «a las dos vengo»).','Recíbelo tú con una tarea que le guste: regar la planta, poner la fecha.','Acepta lo que siente: «Echas de menos a mamá. Vendrá a las dos».','Cuenta a la familia los momentos buenos del día.'],
+ evita:['Que la familia se vaya a escondidas.','Despedidas largas en la puerta.'],
+ frase:'Echas de menos a mamá. A las dos vendrá a por ti.',
+ tags:'llanto entrada separacion adaptacion familia',rel:['i2','i12']},
+{id:'i14',e:'inf',t:'Tablero de estrellas',ic:'star',c:'orange',
+ cuando:'Hay una conducta concreta que queremos que repita (sentarse en la asamblea, recoger).',
+ clave:'Ver cómo se llena el tablero le motiva más que cualquier sermón.',
+ pasos:['Elige una sola conducta y explícala con un dibujo.','Pon una estrella en cuanto la haga, en el momento.','Con pocas estrellas (3 a 5), llega un premio pequeño: elegir un cuento, ser el primero en la fila.','Cuando lo consiga sin esfuerzo, cambia a otra conducta.'],
+ evita:['Quitar estrellas ya ganadas.','Pedir demasiadas estrellas para el premio.'],
+ print:'estrellas',tags:'refuerzo estrellas premio motivacion economia fichas',rel:['i4','i3']},
+
+{id:'p13',e:'pri',t:'Dos minutos durante diez días',ic:'chat',c:'teal',
+ cuando:'La relación con un alumno está muy deteriorada.',
+ clave:'Dos minutos al día, durante diez días, hablando de algo que no sea el colegio. Cambia la relación.',
+ pasos:['Elige un momento fijo: la entrada, el cambio de clase, el patio.','Habla con él 2 minutos de lo que le gusta: fútbol, videojuegos, su familia, su mascota.','No hables de conducta ni de deberes en esos minutos.','Hazlo 10 días seguidos y fíjate en cómo cambia su actitud.'],
+ evita:['Saltarte días.','Usar ese rato para echarle la bronca.'],
+ tags:'relacion vinculo desafia contesta mal confianza 2x10',rel:['p9','p1']},
+{id:'p14',e:'pri',t:'Corrección discreta sin palabras',ic:'eye',c:'amber',
+ cuando:'Hay conductas pequeñas que interrumpen la clase (hablar, jugar con algo).',
+ clave:'Corrige sin parar la clase y sin público: mirada, cercanía y un gesto.',
+ pasos:['Primero, la mirada: mírale unos segundos sin decir nada.','Si sigue, acércate a su mesa mientras sigues explicando.','Usa un gesto pactado (dedo en los labios, señalar la tarea).','Si hace falta hablar, en voz baja y solo a él.','Cuando corrija, un gesto de aprobación.'],
+ evita:['Corregir en voz alta delante de todos.','Entrar en discusiones durante la explicación.'],
+ tags:'interrumpe habla corregir gestos clase discreto',rel:['p15','p9']},
+{id:'p15',e:'pri',t:'Dónde se sienta',ic:'grid',c:'green',
+ cuando:'Se distrae mucho o se junta con quien le altera.',
+ clave:'Cambiar el sitio previene muchos problemas antes de que empiecen.',
+ pasos:['Siéntale cerca de ti y lejos de puertas y ventanas.','Ponle al lado de un compañero tranquilo que pueda ayudarle.','Deja un pasillo libre para poder acercarte sin molestar.','Revisa el sitio cada pocas semanas.'],
+ evita:['Aislarle al fondo o solo como castigo.'],
+ tags:'sitio ubicacion distraido atencion organizacion aula',rel:['p14','p12']},
+{id:'p16',e:'pri',t:'Hoja de reflexión',ic:'pen',c:'teal',
+ cuando:'Después de un conflicto, cuando ya está tranquilo.',
+ clave:'Pensar qué pasó y cómo arreglarlo enseña más que un castigo.',
+ pasos:['Espera a que esté tranquilo (nunca en plena crisis).','Rellena la hoja con él: qué pasó, cómo me sentí, a quién afectó, cómo lo arreglo.','Acordad una forma de reparar el daño.','Comprueba después que lo ha hecho.'],
+ evita:['Usarla como castigo de copiar.','Hacerla mientras sigue enfadado.'],
+ print:'reflexion',tags:'reflexion reparar conflicto despues pensar',rel:['p10','p2']},
+{id:'p17',e:'pri',t:'Recreos con normas y juegos',ic:'sun',c:'green',
+ cuando:'Los problemas aparecen sobre todo en el recreo.',
+ clave:'Un recreo con juegos organizados y adultos atentos tiene muchos menos conflictos.',
+ pasos:['Ofrece juegos organizados en zonas: fútbol, comba, juegos de mesa, rincón tranquilo.','Pon alumnos mayores como ayudantes de patio con un distintivo.','Avisa a quien vigila del alumno que más le cuesta.','Al volver, 2 minutos para resolver lo que haya pasado antes de empezar la clase.'],
+ evita:['Dejar sin recreo como castigo.'],
+ tags:'recreo patio peleas juegos vigilancia',rel:['p10','p16']},
+{id:'p18',e:'pri',t:'Puntos por conducta',ic:'coins',c:'violet',
+ cuando:'Un alumno necesita un motivo extra para mantener una conducta.',
+ clave:'Gana puntos por lo que hace bien y los canjea por algo que le guste.',
+ pasos:['Elige 1 o 2 conductas concretas: «empiezo la tarea», «levanto la mano».','Dale un punto cada vez que las cumpla, enseguida.','Acordad una lista de premios con su precio en puntos (5 puntos: elegir sitio).','Ve pidiendo más puntos poco a poco hasta que no haga falta.'],
+ evita:['Quitar puntos ya ganados.','Premios caros o materiales.'],
+ print:'puntos',tags:'economia de fichas puntos premios refuerzo motivacion',rel:['p11','p9']},
+{id:'p19',e:'pri',t:'Seguimiento diario con la familia',ic:'clipboard',c:'blue',
+ cuando:'Hay que trabajar una conducta entre el colegio y casa.',
+ clave:'Una hoja sencilla que va y viene cada día hace que todos tiren en la misma dirección.',
+ pasos:['Elige 2 o 3 conductas y escríbelas en la hoja.','Al final de cada sesión, marca una carita: bien, regular o mal.','La familia la firma cada día y refuerza en casa lo bueno.','Revisad juntos la semana el viernes.'],
+ evita:['Usarla solo para contar lo malo.'],
+ print:'seguimiento',tags:'familia seguimiento diario registro casa colaboracion',rel:['p11','p18']}
 ];
 
 const SITUACIONES = {
  inf:[
-  {t:'Rabieta',ic:'flame',c:'red',f:['i1','i5','i6']},
-  {t:'Pega o muerde',ic:'hand',c:'red',f:['i7','i4','i5']},
+  {t:'Rabieta',ic:'flame',c:'red',f:['i1','i5','i9']},
+  {t:'Pega o muerde',ic:'hand',c:'red',f:['i7','i9','i4']},
   {t:'Dice que no a todo',ic:'ban',c:'violet',f:['i6','i3','i4']},
-  {t:'Le cuestan los cambios',ic:'clock',c:'blue',f:['i2','i3']},
-  {t:'Llama la atención',ic:'megaphone',c:'amber',f:['i4','i8']},
-  {t:'Grupo alborotado',ic:'volume',c:'orange',f:['i8','i4','i2']}
+  {t:'Le cuestan los cambios',ic:'clock',c:'blue',f:['i10','i2','i3']},
+  {t:'Llama la atención',ic:'megaphone',c:'amber',f:['i4','i12','i14']},
+  {t:'Grupo alborotado',ic:'volume',c:'orange',f:['i10','i8','i4']},
+  {t:'No espera su turno',ic:'hourglass',c:'amber',f:['i11','i6','i14']},
+  {t:'Llora al entrar',ic:'door',c:'violet',f:['i13','i2','i12']},
+  {t:'Se enfada muy rápido',ic:'zap',c:'red',f:['i9','i5','i1']}
  ],
  pri:[
   {t:'Explota o se descontrola',ic:'flame',c:'red',f:['p2','p6','p5']},
-  {t:'Desafía o no obedece',ic:'ban',c:'violet',f:['p1','p9','p11']},
-  {t:'No quiere trabajar',ic:'filex',c:'amber',f:['p7','p8','p1']},
-  {t:'Molesta para llamar la atención',ic:'megaphone',c:'pink',f:['p9','p1']},
-  {t:'No para quieto',ic:'activity',c:'orange',f:['p12','p8','p7']},
-  {t:'Peleas entre compañeros',ic:'users',c:'teal',f:['p10','p3']},
+  {t:'Desafía o no obedece',ic:'ban',c:'violet',f:['p1','p13','p9']},
+  {t:'Contesta mal al maestro',ic:'chat',c:'violet',f:['p14','p13','p16']},
+  {t:'No quiere trabajar',ic:'filex',c:'amber',f:['p7','p18','p8']},
+  {t:'Molesta para llamar la atención',ic:'megaphone',c:'pink',f:['p9','p14','p18']},
+  {t:'No para quieto',ic:'activity',c:'orange',f:['p12','p15','p8']},
+  {t:'Peleas entre compañeros',ic:'users',c:'teal',f:['p10','p16','p3']},
+  {t:'Problemas en el recreo',ic:'sun',c:'green',f:['p17','p10','p16']},
   {t:'La clase entera alborotada',ic:'volume',c:'blue',f:['p4','p3','p12']},
   {t:'Es muy impulsivo',ic:'zap',c:'green',f:['p8','p6','p7']}
  ]
@@ -497,7 +595,9 @@ const FASES = {
   calmar:{n:'Calmar y reparar', c:'var(--calmar)', t:'var(--calmar-t)', d:'Bajar y arreglarlo después', i:3}
 };
 const FASE_DE = {i1:'actuar',i2:'prevenir',i3:'prevenir',i4:'prevenir',i5:'calmar',i6:'actuar',i7:'actuar',i8:'prevenir',
-  p1:'entender',p2:'actuar',p3:'prevenir',p4:'prevenir',p5:'calmar',p6:'entender',p7:'prevenir',p8:'prevenir',p9:'prevenir',p10:'calmar',p11:'calmar',p12:'prevenir'};
+  p1:'entender',p2:'actuar',p3:'prevenir',p4:'prevenir',p5:'calmar',p6:'entender',p7:'prevenir',p8:'prevenir',p9:'prevenir',p10:'calmar',p11:'calmar',p12:'prevenir',
+  i9:'calmar',i10:'prevenir',i11:'prevenir',i12:'prevenir',i13:'prevenir',i14:'prevenir',
+  p13:'prevenir',p14:'actuar',p15:'prevenir',p16:'calmar',p17:'prevenir',p18:'prevenir',p19:'entender'};
 FICHAS.forEach(f => f.fase = FASE_DE[f.id]);
 
 const $ = s => document.querySelector(s);
@@ -508,7 +608,7 @@ const byId = id => FICHAS.find(f => f.id === id);
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 const fv = fase => { const F = FASES[fase]; return `--fc:${F.c};--ft:${F.t}`; };
 const store = { get:k => { try { return localStorage.getItem(k); } catch(e){ return null; } }, set:(k,v) => { try { localStorage.setItem(k,v); } catch(e){} } };
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = 'none', 2600); }
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = 'none', 4200); }
 
 let ETAPA = store.get('cc-etapa') === 'inf' ? 'inf' : 'pri';
 const nomEtapa = e => e === 'inf' ? 'Infantil' : 'Primaria';
@@ -675,6 +775,29 @@ const IMPR = {
  autoinst: () => `<div class="pr"><h1>Antes de empezar, pienso</h1><p class="pr-sub">Lo digo en voz alta, luego en susurro y luego en mi cabeza.</p>
   <div class="pr-pasos4">${[['🤔','1. ¿Qué tengo que hacer?','Leo bien la tarea'],['🧩','2. ¿Cómo lo hago?','Pienso los pasos'],['👀','3. ¿Lo estoy haciendo bien?','Reviso con calma'],['🎉','4. ¡Lo he conseguido!','Me felicito']]
     .map(([e,t,s]) => `<div><span>${e}</span>${t}<i>${s}</i></div>`).join('')}</div>${PIE}</div>`,
+ tortuga: () => `<div class="pr"><h1>La técnica de la tortuga</h1><p class="pr-sub">Cuando me enfado, hago como la tortuga.</p>
+  <div class="pr-pasos4">${[['✋','1. Paro','Me quedo quieto'],['🐢','2. Me meto en mi caparazón','Brazos cruzados, cabeza abajo'],['🌬️','3. Respiro 3 veces','Despacio, como un globo'],['💬','4. Salgo y lo cuento','Digo qué me pasa']]
+    .map(([e,t,x]) => `<div><span>${e}</span>${t}<i>${x}</i></div>`).join('')}</div>${PIE}</div>`,
+ estrellas: () => `<div class="pr"><h1>Mi tablero de estrellas</h1><p class="pr-sub">Nombre: ______________________</p>
+  <p class="pr-eti" style="text-align:center;font-size:16pt">Cuando yo… ______________________________</p>
+  <div class="pr-agenda" style="grid-template-columns:repeat(5,1fr)">${Array(10).fill('<div style="height:42mm;justify-content:center;font-size:30pt;color:#ccc">☆</div>').join('')}</div>
+  <p class="pr-eti" style="text-align:center;font-size:16pt;margin-top:8mm">Mi premio: ______________________</p>${PIE}</div>`,
+ reflexion: () => `<div class="pr"><h1>Pienso y lo arreglo</h1><p class="pr-sub">Nombre: ____________________ &nbsp; Fecha: ___________</p>
+  ${[['1. ¿Qué ha pasado?',3],['2. ¿Cómo me sentía?',1],['3. ¿A quién le ha afectado? ¿Cómo se ha sentido?',2],['4. ¿Qué podría haber hecho en vez de eso?',2],['5. ¿Cómo lo voy a arreglar?',2]]
+   .map(([q,n]) => `<p class="pr-eti">${q}</p>${'<div class="pr-campo"></div>'.repeat(n)}`).join('')}
+  <p style="font-size:20pt;text-align:center;margin:4mm 0">😠 &nbsp; 😢 &nbsp; 😟 &nbsp; 😳 &nbsp; 😐</p>
+  <table style="margin-top:4mm"><tr><th>Firma del alumno/a</th><th>Firma del maestro/a</th></tr><tr><td style="height:20mm"></td><td></td></tr></table>${PIE}</div>`,
+ puntos: () => `<div class="pr"><h1>Mis puntos</h1><p class="pr-sub">Nombre: ____________________ &nbsp; Semana: ___________</p>
+  <p class="pr-eti">Gano un punto cuando… ______________________________________</p>
+  <table class="alto"><tr><th style="width:22%">Día</th><th>Puntos (marca un círculo)</th></tr>
+  ${['Lunes','Martes','Miércoles','Jueves','Viernes'].map(d => `<tr><td><b>${d}</b></td><td style="font-size:20pt;letter-spacing:4mm;color:#999">○○○○○○○○</td></tr>`).join('')}</table>
+  <p class="pr-eti" style="margin-top:6mm">Lo que puedo conseguir</p>
+  <table><tr><th style="width:22%">Puntos</th><th>Premio</th></tr>${Array(4).fill('<tr><td style="height:12mm"></td><td></td></tr>').join('')}</table>${PIE}</div>`,
+ seguimiento: () => `<div class="pr"><h1 style="font-size:22pt">Seguimiento diario</h1><p class="pr-sub">Alumno/a: ____________________ &nbsp; Semana: ___________</p>
+  <p class="pr-eti">Objetivos: 1) ______________ 2) ______________ 3) ______________</p>
+  <table class="alto"><tr><th style="width:16%">Día</th><th>1.ª parte</th><th>2.ª parte</th><th>3.ª parte</th><th style="width:22%">Firma familia</th></tr>
+  ${['Lunes','Martes','Miércoles','Jueves','Viernes'].map(d => `<tr><td><b>${d}</b></td><td>🙂 😐 🙁</td><td>🙂 😐 🙁</td><td>🙂 😐 🙁</td><td></td></tr>`).join('')}</table>
+  <p class="pr-eti">Comentario de la semana:</p><div class="pr-campo"></div><div class="pr-campo"></div>${PIE}</div>`,
  rueda: () => {
    const ops = ['Hablarlo','Pedir perdón','Turnarnos','Compartir','Contar a 10','Irme a calmarme','Pedir ayuda','Dejarlo pasar'];
    const cols = ['#fecaca','#fed7aa','#fef08a','#bbf7d0','#a5f3fc','#bfdbfe','#ddd6fe','#fbcfe8'];
@@ -726,6 +849,7 @@ $('#btnInstalar').onclick = async () => { if (!promptInst) return; promptInst.pr
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 ponEtapa(ETAPA); render();
+if (!store.get('cc-nov-2')) { store.set('cc-nov-2','1'); setTimeout(() => toast('Novedad: 13 fichas nuevas y 5 situaciones más'), 900); }
 </script>
 </body>
 </html>
