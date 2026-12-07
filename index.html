@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caja de Conducta · CEIP Capitulaciones</title>
+<meta name="description" content="Qué hacer ante una conducta difícil en Infantil y Primaria, en dos toques. CEIP Capitulaciones de Santa Fe.">
+<meta name="theme-color" content="#13213c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Caja Conducta">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2')}
+:root{
+  --ink:#13213c; --ink-2:#1d2f52; --ink-3:#2a4170; --on-ink:#f3f6fb; --on-ink-2:#b9c6dd;
+  --ground:#e9edf3; --paper:#ffffff; --line:#d3dae5; --line-2:#c2cbd9;
+  --text:#14203a; --text-2:#4a5873;
+  --prevenir:#1d7348; --prevenir-t:#e3f2ea;
+  --entender:#2456b0; --entender-t:#e4ecfa;
+  --actuar:#a85a06;  --actuar-t:#fbeedd;
+  --calmar:#0d716b;  --calmar-t:#ddf1ef;
+  --crisis:#c4261d;  --crisis-d:#8f1a14; --crisis-t:#fde7e5;
+  --display:'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body:'Atkinson Hyperlegible', system-ui, sans-serif;
+  --r:14px; --r-lg:20px;
+  --sh:0 1px 2px rgba(19,33,60,.08), 0 6px 18px -6px rgba(19,33,60,.14);
+  --sh-up:0 2px 4px rgba(19,33,60,.08), 0 14px 30px -10px rgba(19,33,60,.25);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+html{font-size:100%;-webkit-text-size-adjust:100%}
+html.pizarra{font-size:128%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--text);font-family:var(--body);font-size:1.0625rem;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+::selection{background:#ffd98a;color:var(--ink)}
+input{caret-color:var(--crisis)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#b4bfd0;border-radius:10px;border:2px solid var(--ground)}::-webkit-scrollbar-track{background:transparent}
+html{scrollbar-color:#b4bfd0 transparent}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:var(--entender);text-underline-offset:3px}
+:focus-visible{outline:3px solid #ffb627;outline-offset:3px;border-radius:6px}
+.ico{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== Shell ===== */
+.shell{background:var(--ink);color:var(--on-ink);padding:calc(env(safe-area-inset-top) + 12px) 0 0}
+.shell-in,.main-in{max-width:1080px;margin:0 auto;padding:0 18px}
+.rail{display:flex;align-items:center;gap:12px;min-height:56px}
+.logo{height:52px;width:auto;border-radius:10px;background:#fff;padding:3px 5px}
+.brand{display:flex;flex-direction:column;line-height:1;flex:1;min-width:0;background:none;border:0;padding:4px 0;text-align:left;color:inherit}
+.brand b{font-family:var(--display);font-weight:700;font-size:1.75rem;letter-spacing:.005em}
+.brand span{font-size:.8rem;color:var(--on-ink-2);margin-top:4px}
+.k-tool{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:var(--ink-2);color:var(--on-ink);transition:background .2s}
+.k-tool[hidden]{display:none}
+.k-tool:hover{background:var(--ink-3)}
+.k-tool[aria-pressed="true"]{background:#ffb627;color:var(--ink);border-color:#ffb627}
+.k-tool .ico{font-size:1.35rem}
+.k-crisis{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:12px;border:0;background:var(--crisis);color:#fff;
+  font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:.02em;box-shadow:0 4px 10px -4px rgba(0,0,0,.4);transition:transform .12s var(--ease)}
+.k-crisis:hover{background:#d42c22}
+.k-crisis:active{transform:translateY(1px) scale(.98)}
+.k-crisis .ico{font-size:1.3rem}
+
+.controls{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:14px 0 18px;align-items:center}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--ink-2);border-radius:13px;padding:4px;border:1px solid rgba(255,255,255,.1)}
+.seg button{border:0;background:transparent;color:var(--on-ink-2);border-radius:10px;height:44px;padding:0 18px;font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:.02em;transition:background .25s var(--ease),color .25s}
+.seg button[aria-selected="true"]{background:var(--on-ink);color:var(--ink)}
+.busca{position:relative}
+.busca .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:1.2rem;color:#7d8aa5;pointer-events:none}
+.busca input{width:100%;height:52px;border-radius:13px;border:2px solid transparent;background:#fff;color:var(--text);font:inherit;font-size:1.05rem;padding:0 14px 0 44px}
+.busca input::placeholder{color:#5f6c85}
+.busca input:focus{outline:none;border-color:#ffb627}
+@media (max-width:620px){
+  .controls{grid-template-columns:1fr}
+  .seg{width:100%}
+  .brand span{display:none}
+  .k-crisis .txt{display:none}
+  .k-crisis{padding:0 14px}
+}
+
+/* ===== Ground ===== */
+main{padding:22px 0 40px}
+h2.t{font-family:var(--display);font-weight:700;font-size:2rem;line-height:1.05;margin:6px 0 16px;letter-spacing:.005em}
+h2.t small{display:block;font-family:var(--body);font-weight:400;font-size:.95rem;color:var(--text-2);margin-top:6px;letter-spacing:0}
+
+/* Escalation strip — the signature */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.strip i{height:6px;border-radius:3px;background:#d7dde7}
+.strip i.on{background:var(--fc)}
+.strip-l{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.strip-l span{display:flex;flex-direction:column;gap:7px;font-family:var(--display);font-weight:600;font-size:.95rem;color:#5c6880;letter-spacing:.02em}
+.strip-l span::before{content:"";height:10px;border-radius:5px;background:#d7dde7}
+.strip-l span.on{color:var(--fc)}
+.strip-l span.on::before{background:var(--fc)}
+
+/* Situation keys — laminated cards with an index tab */
+.keys{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 12px;padding-top:12px}
+@media (min-width:760px){.keys{grid-template-columns:repeat(4,1fr);gap:26px 16px}}
+
+.key .strip{margin-top:auto}
+.key{position:relative;border:1px solid var(--line);background:var(--paper);border-radius:4px var(--r) var(--r) var(--r);padding:16px 14px 14px;text-align:left;
+  display:flex;flex-direction:column;gap:10px;min-height:156px;box-shadow:var(--sh);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.key::before{content:"";position:absolute;left:-1px;top:-9px;width:46px;height:10px;border-radius:7px 7px 0 0;background:var(--fc)}
+.key:hover{transform:translateY(-3px);box-shadow:var(--sh-up)}
+.key:active{transform:translateY(0) scale(.985)}
+.key .ki{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--ft);color:var(--fc);font-size:1.45rem}
+.key b{font-family:var(--display);font-weight:700;font-size:1.4rem;line-height:1.02}
+
+@media (max-width:620px){
+  .keys{grid-template-columns:1fr 1fr;gap:20px 10px}
+  .key{min-height:0;padding:12px 12px 12px;gap:8px}
+  .key .ki{width:38px;height:38px;font-size:1.25rem;border-radius:10px}
+  .key b{font-size:1.22rem}
+}
+/* Phase sections with list rows */
+.fases{margin-top:38px;display:grid;gap:26px}
+@media (min-width:900px){.fases{grid-template-columns:1fr 1fr;gap:26px 28px}}
+.fase h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-family:var(--display);font-weight:700;font-size:1.45rem}
+.fase h3 .dot{width:14px;height:14px;border-radius:4px;background:var(--fc)}
+.fase h3 small{font-family:var(--body);font-weight:400;font-size:.9rem;color:var(--text-2)}
+.rows{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.row{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:13px 14px;min-height:64px;transition:background .2s}
+.row + .row{border-top:1px solid #e6eaf1}
+.row:hover{background:#f5f7fb}
+.row .strip{width:84px;margin-top:8px}
+.row .strip i{height:4px}
+.row .ri{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--ft);color:var(--fc);font-size:1.3rem}
+.row b{display:block;font-family:var(--display);font-weight:700;font-size:1.22rem;line-height:1.08}
+.row span.c{display:block;font-size:.88rem;color:var(--text-2);margin-top:2px;line-height:1.35}
+.row .meta{display:flex;align-items:center;gap:8px;color:#8a95aa}
+.row .meta .ico{font-size:1.1rem}
+.row .etq{font-family:var(--display);font-weight:600;font-size:.85rem;color:var(--text-2);background:#eef1f6;border-radius:6px;padding:2px 7px}
+.vacio{background:var(--paper);border:1px dashed var(--line-2);border-radius:var(--r);padding:26px;text-align:center;color:var(--text-2)}
+
+/* ===== Ficha view ===== */
+.volver{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 10px;border-radius:11px;border:1px solid var(--line);background:var(--paper);font-family:var(--display);font-weight:600;font-size:1.1rem;color:var(--text)}
+.volver .ico{font-size:1.2rem}
+.ficha{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:4px var(--r-lg) var(--r-lg) var(--r-lg);box-shadow:var(--sh-up);position:relative;max-width:820px}
+.ficha::before{content:"";position:absolute;left:-1px;top:-11px;width:72px;height:12px;border-radius:8px 8px 0 0;background:var(--fc)}
+.f-head{padding:22px 22px 18px;border-bottom:1px solid #e6eaf1;display:grid;gap:16px}
+.f-title{display:flex;gap:14px;align-items:flex-start}
+.f-title .fi{width:58px;height:58px;border-radius:15px;display:grid;place-items:center;background:var(--ft);color:var(--fc);font-size:1.9rem;flex:none}
+.f-title h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,2.75rem);line-height:.98;letter-spacing:-.005em;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-family:var(--display);font-weight:600;font-size:.92rem;border-radius:7px;padding:3px 9px;background:#eef1f6;color:var(--text-2);display:inline-flex;gap:5px;align-items:center}
+.f-body{padding:20px 22px 24px;display:grid;gap:20px}
+.cuando{display:flex;gap:10px;color:var(--text-2);font-size:1.02rem}
+.cuando .ico{font-size:1.25rem;margin-top:3px;color:var(--fc)}
+.clave{background:var(--ft);border-radius:var(--r);padding:16px 18px;font-size:1.2rem;font-weight:700;line-height:1.38;color:var(--text);text-wrap:pretty}
+.lab{font-family:var(--display);font-weight:700;font-size:1.25rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.pasos{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.pasos li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid #edf0f5;font-size:1.06rem;line-height:1.42}
+.pasos li:first-child{border-top:0}
+.pasos li b{font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:.8;color:var(--fc);text-align:right;font-variant-numeric:tabular-nums}
+.evita{list-style:none;margin:0;padding:12px 16px;background:var(--crisis-t);border-radius:var(--r);display:grid;gap:8px}
+.evita li{display:flex;gap:10px;color:#6e1712;font-size:1rem}
+.evita li .ico{color:var(--crisis);font-size:1.2rem;margin-top:3px}
+.dilo{background:var(--ink);color:var(--on-ink);border-radius:var(--r) var(--r) var(--r) 4px;padding:16px 18px 18px;display:grid;gap:6px}
+.dilo span{font-family:var(--display);font-weight:600;font-size:.95rem;color:#ffb627;letter-spacing:.04em}
+.dilo q{font-size:1.25rem;font-weight:700;line-height:1.35;quotes:"«" "»"}
+.recursos{background:#f3f5f9;border-radius:var(--r);padding:12px 16px;font-size:.98rem}
+.acciones{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 20px;border-radius:12px;border:0;font-family:var(--display);font-weight:700;font-size:1.2rem;letter-spacing:.02em;transition:transform .12s var(--ease),filter .2s}
+.btn .ico{font-size:1.25rem}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn-f{background:var(--fc);color:#fff;box-shadow:0 4px 10px -4px rgba(19,33,60,.4)}
+.btn-f:hover{filter:brightness(1.07)}
+.rel{display:grid;gap:8px}
+.rel{gap:0;border-top:1px solid #e6eaf1}
+.rel .row{padding-left:0;padding-right:0}
+.rel .row:hover{background:none}
+
+/* Situation view */
+.sit-h{display:flex;gap:14px;align-items:center;margin:18px 0 6px}
+.sit-h .ki{width:56px;height:56px;border-radius:15px;display:grid;place-items:center;background:var(--ft);color:var(--fc);font-size:1.8rem;flex:none}
+.sit-h h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,2.6rem);line-height:1}
+.sit-h p{margin:4px 0 0;color:var(--text-2)}
+.primera{margin-top:22px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:4px var(--r-lg) var(--r-lg) var(--r-lg);box-shadow:var(--sh-up);padding:20px;position:relative;display:grid;gap:12px;transition:transform .25s var(--ease)}
+.primera::before{content:"";position:absolute;left:-1px;top:-11px;width:72px;height:12px;border-radius:8px 8px 0 0;background:var(--fc)}
+.primera:hover{transform:translateY(-2px)}
+.primera .tt{display:flex;gap:12px;align-items:center}
+.primera .tt .ri{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:var(--ft);color:var(--fc);font-size:1.5rem;flex:none}
+.primera b{font-family:var(--display);font-weight:800;font-size:1.75rem;line-height:1}
+.primera .clave{font-size:1.08rem}
+.primera .ir{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--fc)}
+.despues{margin-top:22px}
+.despues h3{font-family:var(--display);font-weight:700;font-size:1.3rem;margin:0 0 10px}
+
+/* Crisis view */
+.crisis{margin-top:16px;background:var(--paper);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-up);max-width:820px;border:1px solid #f0c9c5}
+.crisis-h{background:var(--crisis);color:#fff;padding:22px;display:flex;gap:14px;align-items:center}
+.crisis-h .fi{width:58px;height:58px;border-radius:15px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:1.9rem;flex:none}
+.crisis-h h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,6vw,2.9rem);line-height:.95}
+.crisis-h p{margin:6px 0 0;font-size:1.05rem;color:#ffe1de}
+.crisis .pasos li b{color:var(--crisis)}
+.aviso{display:flex;gap:10px;background:#fff4d6;border-radius:var(--r);padding:12px 16px;color:#6a4a00}
+.aviso .ico{font-size:1.2rem;margin-top:3px}
+
+footer{border-top:1px solid var(--line);margin-top:46px;padding-top:18px;font-size:.86rem;color:var(--text-2);max-width:80ch}
+footer b{color:var(--text)}
+
+/* Motion: one authored moment — the card is dealt */
+.dealt{animation:dealt .5s var(--ease) both}
+@keyframes dealt{from{opacity:.001;transform:translateY(14px) rotate(-.4deg);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+::view-transition-old(root){animation:.18s ease-out both vt-out}
+::view-transition-new(root){animation:.32s var(--ease) both vt-in}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--on-ink);border-radius:12px;padding:12px 18px;box-shadow:var(--sh-up);font-weight:700;z-index:80;display:none}
+
+/* ===== Print ===== */
+#imprimible{display:none}
+@media print{
+  @page{size:A4 portrait;margin:14mm}
+  body{background:#fff !important}
+  body > *:not(#imprimible){display:none !important}
+  #imprimible{display:block !important;font-family:var(--body);color:#111}
+}
+.pr h1{font-family:var(--display);font-size:28pt;text-align:center;margin:0 0 4mm}
+.pr .pr-sub{text-align:center;font-size:12pt;margin:0 0 8mm;color:#444}
+.pr .pie{text-align:center;font-size:8pt;color:#777;margin-top:8mm}
+.pr-termo .fila{display:flex;align-items:center;gap:6mm;border-radius:6mm;padding:5mm 6mm;margin-bottom:5mm;min-height:48mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-termo .cara{font-size:44pt}
+.pr-termo .nom{font-family:var(--display);font-size:18pt;width:52mm}
+.pr-termo .que{flex:1;font-size:12pt;border-left:2px dashed rgba(0,0,0,.25);padding-left:5mm;min-height:16mm}
+.pr-tarjetas{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.pr-tarjetas div{border:2px dashed #888;border-radius:6mm;height:72mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4mm;text-align:center;
+  font-family:var(--display);font-size:19pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pr-tarjetas div span{font-size:44pt}
+.pr-lista .fila{display:flex;gap:6mm;align-items:center;border:2px solid #ccc;border-radius:5mm;padding:4mm;margin-bottom:4mm}
+.pr-lista .dib{width:38mm;height:30mm;border:2px dashed #aaa;border-radius:4mm;display:grid;place-items:center;font-size:9pt;color:#999;flex:none}
+.pr-lista .txt{font-family:var(--display);font-size:18pt}
+.pr-dos{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.pr-dos div{border:3px solid #333;border-radius:6mm;height:150mm;display:flex;flex-direction:column;align-items:center;padding-top:6mm;font-family:var(--display);font-size:24pt}
+.pr-dos div small{font-family:var(--body);font-size:10pt;color:#999;margin-top:auto;margin-bottom:6mm}
+.pr-agenda{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.pr-agenda div{border:2px dashed #999;border-radius:5mm;height:62mm;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:3mm;font-size:10pt;color:#888}
+.pr-agenda div b{font-size:16pt;color:#333;align-self:flex-start;font-family:var(--display)}
+.pr table{width:100%;border-collapse:collapse;font-size:11pt}
+.pr th,.pr td{border:1.5px solid #555;padding:3mm;vertical-align:top}
+.pr th{background:#eef2ff;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:var(--display);font-size:12pt}
+.pr .alto td{height:22mm}
+.pr-campo{border-bottom:1.5px solid #555;min-height:9mm;margin:2mm 0 5mm;font-size:12pt}
+.pr-eti{font-weight:800;font-size:12pt;margin-top:4mm}
+.pr-pasos4{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.pr-pasos4 div{border:3px solid #333;border-radius:6mm;height:100mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4mm;padding:6mm;font-family:var(--display);font-size:20pt}
+.pr-pasos4 div span{font-size:48pt}
+.pr-pasos4 div i{font-style:normal;font-size:12pt;color:#555;font-family:var(--body)}
+
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+  <symbol id="i-filex" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m14.5 12.5-5 5"/><path d="m9.5 12.5 5 5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8"/><path d="M8 17h5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-checklist" viewBox="0 0 24 24"><path d="m3 7 2 2 4-4"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
+  <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4"/><path d="M7 11h10"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.17-2.83L3 3"/><path d="m15 9 6-6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
+
+<header class="shell">
+  <div class="shell-in">
+    <div class="rail">
+      <img class="logo" src="logo.jpg" alt="CEIP Capitulaciones de Santa Fe" width="72" height="52" onerror="this.remove()">
+      <button class="brand" id="irInicio" aria-label="Ir al inicio"><b>Caja de Conducta</b><span>CEIP Capitulaciones · Santa Fe</span></button>
+      <button class="k-tool" id="btnPizarra" aria-pressed="false" aria-label="Modo pizarra: letra más grande" title="Modo pizarra"><svg class="ico"><use href="#i-monitor"/></svg></button>
+      <button class="k-tool" id="btnInstalar" aria-label="Instalar la aplicación" title="Instalar" hidden><svg class="ico"><use href="#i-download"/></svg></button>
+      <button class="k-crisis" id="btnCrisis"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span>Crisis<span class="txt"> ahora</span></span></button>
+    </div>
+    <div class="controls">
+      <div class="seg" role="tablist" aria-label="Etapa">
+        <button role="tab" data-e="inf">Infantil</button>
+        <button role="tab" data-e="pri">Primaria</button>
+      </div>
+      <label class="busca"><span class="sr">Buscar</span><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" placeholder="Busca: pega, rabieta, ruido, peleas…"></label>
+    </div>
+  </div>
+</header>
+
+<main><div class="main-in">
+  <div id="vista"></div>
+  <footer>
+    <b>Caja de Conducta · CEIP Capitulaciones de Santa Fe.</b> Herramientas orientativas para el profesorado. Si una conducta es grave o se repite, coordínate con el equipo directivo y el EOE y aplica los protocolos del centro.<br><br>
+    Inspirada en <i>Trastornos de conducta. Caja de herramientas para Educación Secundaria</i>, de Esther Molina Torres (coord.) y otras autoras, Grupo de Investigación EducaTech XXI (SEJ-666), Universidad de Granada, 2026, <a href="https://educatech21.net/caja-herramientas/" target="_blank" rel="noopener">educatech21.net</a>, licencia CC BY-NC-SA 4.0. Esta versión adapta y reescribe las ideas para Infantil y Primaria y se comparte con la misma licencia, sin fines comerciales.
+  </footer>
+</div></main>
+<div class="toast" id="toast" role="status"></div>
+<div id="imprimible"></div>
+
+<script>
+const FICHAS = [
+/* ---------- INFANTIL ---------- */
+{id:'i1',e:'inf',t:'Rabietas',ic:'flame',c:'red',
+ cuando:'Llora, grita o se tira al suelo porque no consigue lo que quiere.',
+ clave:'Ni ceder ni enfadarse: acompaña con calma y espera a que pase.',
+ pasos:['Comprueba que no se hace daño ni hace daño a nadie.','Pon nombre a lo que siente: «Estás enfadado porque querías el columpio».','No le des lo que pide con la rabieta.','Quédate cerca, tranquilo y con muy pocas palabras.','Cuando pase, ofrécele un abrazo si lo quiere y vuelve a la actividad.'],
+ evita:['Darle lo que pide para que pare.','Gritar, reñir o dar explicaciones largas en plena rabieta.'],
+ frase:'Estoy aquí. Cuando te calmes, te ayudo.',
+ tags:'enfado llanto gritos suelo berrinche',rel:['i5','i6']},
+{id:'i2',e:'inf',t:'Agenda visual con pictogramas',ic:'calendar',c:'blue',
+ cuando:'Se altera con los cambios o no sabe qué viene después.',
+ clave:'Lo que se ve se entiende y da seguridad.',
+ pasos:['Coloca la rutina del día con pictogramas (ARASAAC) de izquierda a derecha.','Repásala en la asamblea señalando cada imagen.','Quita o tapa cada actividad cuando termine.','Si hay un cambio, enséñalo con su pictograma antes de que ocurra.'],
+ evita:['Cambiar la rutina sin avisar.','Poner demasiados pictogramas a la vez.'],
+ print:'agenda',tags:'rutina anticipacion cambios pictogramas tea',rel:['i3']},
+{id:'i3',e:'inf',t:'Primero… después…',ic:'arrow',c:'amber',
+ cuando:'No quiere hacer algo (recoger, sentarse, la ficha).',
+ clave:'Une lo que no le apetece con algo que le gusta.',
+ pasos:['Usa un tablero con dos huecos: PRIMERO y DESPUÉS.','Primero lo que toca (recoger); después lo que le gusta (plastilina).','Dilo con pocas palabras y señalando el tablero.','Cumple siempre el «después».'],
+ evita:['Prometer un «después» que luego no llega.'],
+ frase:'Primero recogemos, después plastilina.',
+ print:'primero',tags:'no quiere obedecer tarea recoger',rel:['i6','i2']},
+{id:'i4',e:'inf',t:'Pillarle portándose bien',ic:'thumb',c:'green',
+ cuando:'Llama la atención molestando, haciendo ruidos o quitando cosas.',
+ clave:'Tu atención es el mejor premio: dásela cuando lo hace bien.',
+ pasos:['Fíjate en los momentos buenos, aunque sean cortos.','Elógialo enseguida y en concreto: «¡Qué bien has esperado tu turno!».','Usa gestos: pulgar arriba, sonrisa, chocar la mano.','Ignora lo pequeño (quejas, ruiditos) siempre que no haya peligro.'],
+ evita:['Hacerle caso solo cuando se porta mal.','Elogios vagos («muy bien») sin decir qué ha hecho.'],
+ tags:'atencion refuerzo positivo elogio',rel:['i8','i7']},
+{id:'i5',e:'inf',t:'Rincón de la calma',ic:'heart',c:'teal',
+ cuando:'Está muy alterado, enfadado o nervioso.',
+ clave:'En Infantil se calma acompañado: el adulto le ayuda.',
+ pasos:['Prepara un rincón con cojín, botella de la calma y un peluche.','Acompáñale las primeras veces.','Respirad juntos: «oler la flor» y «soplar la vela».','Vuelve al grupo cuando esté tranquilo.'],
+ evita:['Usarlo como castigo.','Dejarle solo y aislado.'],
+ frase:'Vamos a respirar juntos: huele la flor… sopla la vela.',
+ tags:'calma relajacion respiracion nervios',rel:['i1']},
+{id:'i6',e:'inf',t:'Dar a elegir entre dos',ic:'split',c:'violet',
+ cuando:'Dice que no a todo.',
+ clave:'Si puede elegir, siente que decide y colabora más.',
+ pasos:['Ofrece 2 opciones que te valgan las dos.','«¿Recoges los coches o las pelotas?».','Si no elige en unos segundos, elige tú con calma.','Felicítale por su elección.'],
+ evita:['Preguntas de sí o no («¿Quieres recoger?»).','Dar más de dos opciones.'],
+ frase:'¿Te sientas en la silla roja o en la azul?',
+ tags:'desafia no obedece oposicion elegir',rel:['i3','i4']},
+{id:'i7',e:'inf',t:'Pega o muerde',ic:'hand',c:'red',
+ cuando:'Agrede a un compañero.',
+ clave:'Respuesta rápida, breve y tranquila. Primero, atiende a quien ha recibido el golpe.',
+ pasos:['Para la conducta: «No se pega», con voz firme y tranquila.','Atiende primero al compañero.','Separa un momento al niño, sin sermones.','Enséñale qué hacer: «Si quieres el juguete, di: ¿me lo dejas?».','Fíjate en cuándo pasa para adelantarte (registro ABC).'],
+ evita:['Morderle o pegarle «para que vea lo que se siente».','Explicaciones largas en ese momento.'],
+ frase:'No se pega. Las manos son para jugar.',
+ tags:'agresion pegar morder empujar',rel:['i4','i5']},
+{id:'i8',e:'inf',t:'Cuentos y títeres de emociones',ic:'book',c:'orange',
+ cuando:'Quieres trabajar con todo el grupo cómo se sienten y qué hacer.',
+ clave:'Los cuentos ayudan a poner nombre a lo que sienten.',
+ pasos:['Lee un cuento de emociones en la asamblea.','Con un títere, representa un problema de la clase (quitar un juguete).','Pregunta: «¿Cómo se siente? ¿Qué puede hacer?».','Practicad la solución en el juego.'],
+ recursos:'El monstruo de colores (Anna Llenas) · ¡Vaya rabieta! (Mireille d\'Allancé) · Tengo un volcán (Míriam Tirado) · Emocionario.',
+ tags:'emociones cuento titeres grupo asamblea',rel:['i4']},
+
+/* ---------- PRIMARIA ---------- */
+{id:'p1',e:'pri',t:'¿Por qué lo hace? Registro ABC',ic:'search',c:'blue',
+ cuando:'Una conducta se repite y no sabes por qué.',
+ clave:'Toda conducta busca algo: atención, escapar de una tarea, conseguir algo o calmarse.',
+ pasos:['Durante una semana, apunta cada episodio: Antes (A), Conducta (B) y Después (C).','Busca lo que se repite: ¿a qué hora?, ¿con qué tarea?, ¿con quién?','Decide qué consigue con esa conducta.','Enséñale otra forma de conseguirlo (pedir ayuda, pedir un descanso).','Cambia lo de antes: ajusta la tarea, el sitio o avisa de los cambios.'],
+ evita:['Castigar sin saber qué busca.','Darle justo lo que busca después de la conducta (por ejemplo, librarse de la tarea).'],
+ print:'abc',tags:'analisis funcional registro observar causa',rel:['p7','p9']},
+{id:'p2',e:'pri',t:'Bajar la intensidad en una crisis',ic:'alert',c:'red',
+ cuando:'Explota: grita, tira cosas, amenaza o se va.',
+ clave:'En plena crisis no se razona ni se castiga: primero, seguridad y calma.',
+ pasos:['Mantén la calma: voz baja, pocas palabras y cuerpo de lado.','Aparta al grupo o los objetos peligrosos.','Dale espacio y una salida: «Cuando estés listo, hablamos».','Pide ayuda a otro adulto y avisa a Dirección.','Cuando esté tranquilo, hablad de lo que pasó y de cómo reparar el daño.'],
+ evita:['Discutir, amenazar o tocarle si no hay peligro.','Hablarle delante de toda la clase.'],
+ frase:'Estoy aquí. Cuando estés más tranquilo, te ayudo.',
+ tags:'crisis explota agresion grita tira cosas',rel:['p6','p5']},
+{id:'p3',e:'pri',t:'Normas de clase en positivo',ic:'checklist',c:'green',
+ cuando:'Al empezar el curso o cuando el clima de la clase se ha estropeado.',
+ clave:'Pocas normas, en positivo, a la vista y practicadas.',
+ pasos:['Elegid entre todos 4 o 5 normas.','Escríbelas en positivo: «Levanto la mano» en vez de «No grites».','Ponlas en un cartel con dibujos en un sitio visible.','Practícalas como un contenido más: ensayar, hacer de modelo.','Señala la norma cuando se cumple, no solo cuando se incumple.'],
+ evita:['Listas largas de prohibiciones.','Normas que cambian según el día.'],
+ print:'normas',tags:'normas clima clase grupo reglas',rel:['p4','p9']},
+{id:'p4',e:'pri',t:'El juego del buen comportamiento',ic:'star',c:'amber',
+ cuando:'La clase entera está alborotada en explicaciones o trabajo individual.',
+ clave:'Juego por equipos: ganan todos los equipos que respetan las normas. Está muy estudiado y funciona.',
+ pasos:['Forma 3 o 4 equipos mezclados.','Recuerda 3 normas del juego: sentados, levantar la mano, trabajar en silencio.','Pon un tiempo corto (10 minutos al principio) y alárgalo poco a poco.','Marca una raya al equipo cada vez que alguien se salta una norma, sin enfado.','Ganan todos los equipos con menos de 4 rayas: premio sencillo (elegir un juego, 5 minutos más de patio).'],
+ evita:['Señalar o culpar a un alumno delante de su equipo.','Premios grandes o materiales.'],
+ print:'juego',tags:'grupo clase alborotada ruido equipos gamificacion',rel:['p3','p12']},
+{id:'p5',e:'pri',t:'Rincón de la calma',ic:'heart',c:'teal',
+ cuando:'Se altera y necesita calmarse antes de explotar.',
+ clave:'No es un castigo: es un sitio para aprender a calmarse.',
+ pasos:['Prepara un rincón con cojín, termómetro de emociones, reloj de arena y objetos antiestrés.','Enseña cómo se usa cuando todos están tranquilos.','Permite ir 3-5 minutos con el reloj de arena.','Al volver, una sola pregunta: «¿Qué te ha ayudado?».'],
+ evita:['Mandarle allí como castigo.','Llenarlo de juguetes que distraigan.'],
+ tags:'calma relajacion autorregulacion enfado',rel:['p6','p2']},
+{id:'p6',e:'pri',t:'Termómetro de emociones',ic:'thermo',c:'orange',
+ cuando:'No se da cuenta de que se está enfadando hasta que explota.',
+ clave:'Aprender a ver el enfado subir antes de que llegue arriba.',
+ pasos:['Usa un termómetro de 4 colores, de verde a rojo.','Para cada color, decidid juntos qué nota en el cuerpo y qué puede hacer.','Pregúntale durante el día: «¿En qué color estás?».','Si está en naranja, actúa ya: descanso, agua o rincón de la calma.'],
+ evita:['Usarlo solo cuando ya está en rojo.'],
+ frase:'¿En qué color estás ahora? ¿Qué te ayuda a bajar?',
+ print:'termometro',tags:'emociones enfado autorregulacion ira',rel:['p5','p7']},
+{id:'p7',e:'pri',t:'Tarjetas de descanso y de ayuda',ic:'card',c:'violet',
+ cuando:'Evita la tarea molestando, levantándose o bloqueándose.',
+ clave:'Le das una forma aceptable de pedir lo que necesita.',
+ pasos:['Dale 2 o 3 tarjetas al día: «Necesito un descanso», «Necesito ayuda».','Enséñale a mostrarla sin hablar.','Respeta la tarjeta: 2-3 minutos de pausa o ayuda en cuanto puedas.','Ve bajando el número de tarjetas poco a poco.'],
+ evita:['Negarle la pausa cuando usa bien la tarjeta.'],
+ print:'tarjetas',tags:'evita tarea no trabaja bloqueo descanso ayuda',rel:['p1','p8']},
+{id:'p8',e:'pri',t:'Autoinstrucciones: piensa en voz alta',ic:'chat',c:'blue',
+ cuando:'Es impulsivo: empieza sin pensar o lo deja a medias.',
+ clave:'Darse órdenes a uno mismo para frenar y organizarse.',
+ pasos:['Hazlo tú en voz alta: «¿Qué tengo que hacer? ¿Cómo lo hago? ¿Lo estoy haciendo bien? ¡Lo he conseguido!».','El alumno lo dice en voz alta contigo.','Después lo dice en susurro.','Al final lo piensa solo. Déjale el cartel de los 4 pasos en la mesa.'],
+ evita:['Saltarte los pasos de voz alta y susurro.'],
+ print:'autoinst',tags:'impulsivo tdah atencion organizacion',rel:['p7','p12']},
+{id:'p9',e:'pri',t:'Atención positiva: pillarle portándose bien',ic:'thumb',c:'green',
+ cuando:'Busca atención con conductas que molestan.',
+ clave:'Ignora lo pequeño y atiende lo bueno: 4 mensajes positivos por cada corrección.',
+ pasos:['Decide qué conductas pequeñas vas a ignorar (ruiditos, quejas).','Cuando haga algo bien, díselo enseguida y en concreto: «Has empezado la ficha tú solo».','Elogia a quien está cerca haciendo lo correcto.','Si tienes que corregir, en privado y en voz baja.'],
+ evita:['Ignorar conductas peligrosas.','Elogios vagos sin decir qué ha hecho bien.'],
+ tags:'atencion refuerzo positivo elogio ignorar',rel:['p1','p11']},
+{id:'p10',e:'pri',t:'Rueda de la paz',ic:'users',c:'teal',
+ cuando:'Hay peleas o discusiones entre compañeros.',
+ clave:'Los propios alumnos eligen una forma de arreglarlo.',
+ pasos:['Cuando estén tranquilos, cada uno cuenta qué pasó sin interrumpir.','Cada uno dice cómo se sintió.','Eligen una opción de la rueda: pedir perdón, turnarse, compartir, hablarlo, pedir ayuda…','Comprueba a los pocos días si funcionó.'],
+ evita:['Buscar solo culpables.','Obligar a pedir perdón de forma forzada.'],
+ print:'rueda',tags:'peleas conflictos companeros mediacion recreo',rel:['p3']},
+{id:'p11',e:'pri',t:'Contrato de conducta',ic:'file',c:'violet',
+ cuando:'Hay una conducta concreta que mejorar y quieres implicar a la familia.',
+ clave:'Un compromiso corto, claro y con un premio alcanzable.',
+ pasos:['Elige 1 o 2 conductas concretas (no «portarse bien»).','Escribe qué hará el alumno, qué hará el maestro y qué hará la familia.','Acordad un premio sencillo y un día para revisarlo (por ejemplo, cada viernes).','Firmad los tres y revisadlo con él cada semana.'],
+ evita:['Objetivos imposibles o demasiados a la vez.'],
+ print:'contrato',tags:'familias compromiso desafia acuerdo',rel:['p9','p1']},
+{id:'p12',e:'pri',t:'Pausas activas',ic:'activity',c:'orange',
+ cuando:'La clase está inquieta tras el recreo o en sesiones largas.',
+ clave:'El movimiento organizado ayuda a concentrarse.',
+ pasos:['Cada 20-25 minutos, 2 minutos de pausa.','Estiramientos, respiración del globo o «Simón dice» en voz baja.','Termina siempre con respiración lenta.','Encarga recados a quien no para quieto: repartir, borrar la pizarra.'],
+ evita:['Quitar el recreo como castigo.'],
+ tags:'movimiento inquieto no para quieto hiperactivo tdah',rel:['p4','p8']}
+];
+
+const SITUACIONES = {
+ inf:[
+  {t:'Rabieta',ic:'flame',c:'red',f:['i1','i5','i6']},
+  {t:'Pega o muerde',ic:'hand',c:'red',f:['i7','i4','i5']},
+  {t:'Dice que no a todo',ic:'ban',c:'violet',f:['i6','i3','i4']},
+  {t:'Le cuestan los cambios',ic:'clock',c:'blue',f:['i2','i3']},
+  {t:'Llama la atención',ic:'megaphone',c:'amber',f:['i4','i8']},
+  {t:'Grupo alborotado',ic:'volume',c:'orange',f:['i8','i4','i2']}
+ ],
+ pri:[
+  {t:'Explota o se descontrola',ic:'flame',c:'red',f:['p2','p6','p5']},
+  {t:'Desafía o no obedece',ic:'ban',c:'violet',f:['p1','p9','p11']},
+  {t:'No quiere trabajar',ic:'filex',c:'amber',f:['p7','p8','p1']},
+  {t:'Molesta para llamar la atención',ic:'megaphone',c:'pink',f:['p9','p1']},
+  {t:'No para quieto',ic:'activity',c:'orange',f:['p12','p8','p7']},
+  {t:'Peleas entre compañeros',ic:'users',c:'teal',f:['p10','p3']},
+  {t:'La clase entera alborotada',ic:'volume',c:'blue',f:['p4','p3','p12']},
+  {t:'Es muy impulsivo',ic:'zap',c:'green',f:['p8','p6','p7']}
+ ]
+};
+
+const CRISIS = {
+ pasos:['Respira y baja tu voz. Tu calma es lo primero que le llega.','Seguridad: aparta al resto del grupo y los objetos peligrosos.','Pide ayuda: manda a un alumno de confianza a Dirección o llama a un compañero.','Pocas palabras y espacio. No discutas ni des órdenes en cadena.','Cuando pase: calma, agua, y más tarde hablad de lo ocurrido y de cómo repararlo.'],
+ evita:['Amenazas, gritos o castigos en ese momento.','Contacto físico, salvo peligro inmediato y según el protocolo del centro.'],
+ frase:'Estoy aquí. Estás a salvo. Cuando estés más tranquilo, hablamos.'
+};
+
+
+
+const FASES = {
+  prevenir:{n:'Prevenir', c:'var(--prevenir)', t:'var(--prevenir-t)', d:'Antes de que pase', i:0},
+  entender:{n:'Entender', c:'var(--entender)', t:'var(--entender-t)', d:'Saber por qué lo hace', i:1},
+  actuar:{n:'Actuar', c:'var(--actuar)', t:'var(--actuar-t)', d:'Mientras está pasando', i:2},
+  calmar:{n:'Calmar y reparar', c:'var(--calmar)', t:'var(--calmar-t)', d:'Bajar y arreglarlo después', i:3}
+};
+const FASE_DE = {i1:'actuar',i2:'prevenir',i3:'prevenir',i4:'prevenir',i5:'calmar',i6:'actuar',i7:'actuar',i8:'prevenir',
+  p1:'entender',p2:'actuar',p3:'prevenir',p4:'prevenir',p5:'calmar',p6:'entender',p7:'prevenir',p8:'prevenir',p9:'prevenir',p10:'calmar',p11:'calmar',p12:'prevenir'};
+FICHAS.forEach(f => f.fase = FASE_DE[f.id]);
+
+const $ = s => document.querySelector(s);
+const icon = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const byId = id => FICHAS.find(f => f.id === id);
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const fv = fase => { const F = FASES[fase]; return `--fc:${F.c};--ft:${F.t}`; };
+const store = { get:k => { try { return localStorage.getItem(k); } catch(e){ return null; } }, set:(k,v) => { try { localStorage.setItem(k,v); } catch(e){} } };
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = 'none', 2600); }
+
+let ETAPA = store.get('cc-etapa') === 'inf' ? 'inf' : 'pri';
+const nomEtapa = e => e === 'inf' ? 'Infantil' : 'Primaria';
+
+function strip(fase, labels){
+  const k = FASES[fase].i;
+  if (labels) return `<div class="strip-l" role="img" aria-label="Momento: ${FASES[fase].n}">${Object.values(FASES).map(F => `<span class="${F.i===k?'on':''}">${F.n}</span>`).join('')}</div>`;
+  return `<div class="strip" aria-hidden="true">${[0,1,2,3].map(i => `<i class="${i===k?'on':''}"></i>`).join('')}</div>`;
+}
+function row(f, extra=''){
+  return `<button class="row" style="${fv(f.fase)}" data-go="f/${f.id}">
+    <span class="ri">${icon(f.ic)}</span>
+    <span><b>${esc(f.t)}</b><span class="c">${esc(f.cuando)}</span>${strip(f.fase)}</span>
+    <span class="meta">${extra}${f.print ? `<span title="Tiene material para imprimir">${icon('printer')}<span class="sr">Material imprimible</span></span>` : ''}${icon('chev')}</span>
+  </button>`;
+}
+
+/* ===== Views ===== */
+function vInicio(){
+  const sit = SITUACIONES[ETAPA];
+  const lista = FICHAS.filter(f => f.e === ETAPA);
+  const grupos = Object.keys(FASES).map(k => [k, lista.filter(f => f.fase === k)]).filter(([,l]) => l.length);
+  return `
+  <h2 class="t">¿Qué está pasando?<small>Toca la situación y verás qué probar primero.</small></h2>
+  <div class="keys">${sit.map((s,i) => { const f = byId(s.f[0]); return `
+    <button class="key dealt" style="${fv(f.fase)};animation-delay:${i*35}ms" data-fase="${FASES[f.fase].n}" data-go="s/${i}">
+      <span class="ki">${icon(s.ic)}</span><b>${esc(s.t)}</b>
+      ${strip(f.fase)}<span class="sr">Primer paso: ${FASES[f.fase].n}</span>
+    </button>`; }).join('')}</div>
+  <div class="fases">${grupos.map(([k,l]) => `
+    <section class="fase" style="${fv(k)}">
+      <h3><span class="dot"></span>${FASES[k].n} <small>· ${FASES[k].d}</small></h3>
+      <div class="rows">${l.map(f => row(f)).join('')}</div>
+    </section>`).join('')}</div>`;
+}
+
+function vSituacion(i){
+  const s = SITUACIONES[ETAPA][i]; if (!s) return vInicio();
+  const [p, ...resto] = s.f.map(byId);
+  return `
+  <button class="volver" data-go="">${icon('back')} Inicio</button>
+  <div class="sit-h" style="${fv(p.fase)}"><span class="ki">${icon(s.ic)}</span><div><h1>${esc(s.t)}</h1><p>${nomEtapa(ETAPA)} · ${s.f.length} herramientas, en orden</p></div></div>
+  <div class="despues"><h3>Empieza por aquí</h3></div>
+  <button class="primera dealt" style="${fv(p.fase)}" data-go="f/${p.id}">
+    ${strip(p.fase, true)}
+    <span class="tt"><span class="ri">${icon(p.ic)}</span><b>${esc(p.t)}</b></span>
+    <span class="clave">${esc(p.clave)}</span>
+    <span class="ir">Ver los pasos ${icon('arrow')}</span>
+  </button>
+  ${resto.length ? `<div class="despues"><h3>Si no funciona, prueba</h3><div class="rows">${resto.map(f => row(f, `<span class="etq">${FASES[f.fase].n}</span>`)).join('')}</div></div>` : ''}`;
+}
+
+function vFicha(id){
+  const f = byId(id); if (!f) return vInicio();
+  const F = FASES[f.fase];
+  const rel = (f.rel||[]).map(byId).filter(Boolean);
+  return `
+  <button class="volver" data-go="back">${icon('back')} Volver</button>
+  <article class="ficha dealt" style="${fv(f.fase)};margin-top:28px" data-fase="${F.n}">
+    <div class="f-head">
+      <div class="f-title"><span class="fi">${icon(f.ic)}</span>
+        <div><h1>${esc(f.t)}</h1><div class="chips"><span class="chip">${nomEtapa(f.e)}</span>${f.print ? `<span class="chip">${icon('printer')} Con material</span>` : ''}</div></div></div>
+      ${strip(f.fase, true)}
+    </div>
+    <div class="f-body">
+      <div class="cuando">${icon('info')}<span><b>Cuándo:</b> ${esc(f.cuando)}</span></div>
+      <div class="clave">${esc(f.clave)}</div>
+      <div><h2 class="lab">Qué hacer</h2><ol class="pasos">${f.pasos.map((p,i) => `<li><b>${i+1}</b><span>${esc(p)}</span></li>`).join('')}</ol></div>
+      ${f.frase ? `<div class="dilo"><span>Dilo así</span><q>${esc(f.frase)}</q></div>` : ''}
+      ${f.evita ? `<div><h2 class="lab">Evita</h2><ul class="evita">${f.evita.map(p => `<li>${icon('x')}<span>${esc(p)}</span></li>`).join('')}</ul></div>` : ''}
+      ${f.recursos ? `<div><h2 class="lab">Para leer en clase</h2><div class="recursos">${esc(f.recursos)}</div></div>` : ''}
+      ${f.print ? `<div class="acciones"><button class="btn btn-f" data-print="${f.print}">${icon('printer')} Imprimir el material</button></div>` : ''}
+      ${rel.length ? `<div><h2 class="lab">También te puede servir</h2><div class="rel">${rel.map(r => row(r)).join('')}</div></div>` : ''}
+    </div>
+  </article>`;
+}
+
+function vCrisis(){
+  const ficha = ETAPA === 'inf' ? 'i1' : 'p2';
+  return `
+  <button class="volver" data-go="back">${icon('back')} Volver</button>
+  <article class="crisis dealt" style="--fc:var(--crisis);--ft:var(--crisis-t)">
+    <div class="crisis-h"><span class="fi">${icon('alert')}</span><div><h1>Crisis en el aula</h1><p>Primero, seguridad. Después, calma. Lo demás, más tarde.</p></div></div>
+    <div class="f-body">
+      <ol class="pasos">${CRISIS.pasos.map((p,i) => `<li><b>${i+1}</b><span>${esc(p)}</span></li>`).join('')}</ol>
+      <div class="dilo"><span>Dilo así</span><q>${esc(CRISIS.frase)}</q></div>
+      <div><h2 class="lab">Evita</h2><ul class="evita">${CRISIS.evita.map(p => `<li>${icon('x')}<span>${esc(p)}</span></li>`).join('')}</ul></div>
+      <div class="aviso">${icon('info')}<span>Después, comunícalo a Dirección y déjalo registrado en el parte de convivencia.</span></div>
+      <div class="rel">${row(byId(ficha))}</div>
+    </div>
+  </article>`;
+}
+
+function vBusqueda(txt){
+  const t = norm(txt.trim()); const pal = t.split(/\s+/);
+  const hits = FICHAS.filter(f => { const h = norm([f.t,f.cuando,f.clave,f.tags,f.pasos.join(' ')].join(' ')); return pal.every(p => h.includes(p)); })
+    .sort((a,b) => (b.e === ETAPA) - (a.e === ETAPA));
+  return `<h2 class="t">Resultados<small>«${esc(txt.trim())}» · ${hits.length} ${hits.length===1?'herramienta':'herramientas'}</small></h2>` + (hits.length
+    ? `<div class="rows">${hits.map(f => row(f, f.e !== ETAPA ? `<span class="etq">${nomEtapa(f.e)}</span>` : '')).join('')}</div>`
+    : `<div class="vacio">No hay nada con esas palabras. Prueba con «enfado», «ruido» o «peleas».</div>`);
+}
+
+/* ===== Router ===== */
+function render(){
+  const h = location.hash.replace(/^#\/?/, '');
+  const q = $('#q').value;
+  let html;
+  if (q.trim().length >= 2 && !h) html = vBusqueda(q);
+  else if (h.startsWith('f/')) html = vFicha(h.slice(2));
+  else if (h.startsWith('s/')) html = vSituacion(+h.slice(2));
+  else if (h === 'crisis') html = vCrisis();
+  else html = vInicio();
+  const go = () => { $('#vista').innerHTML = html; };
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const vt = document.startViewTransition(go); vt.ready.catch(() => {}); vt.finished.catch(() => {}); } else go();
+  if (h) window.scrollTo({top:0});
+  const f = h.startsWith('f/') && byId(h.slice(2));
+  document.title = f ? `${f.t} · Caja de Conducta` : h === 'crisis' ? 'Crisis · Caja de Conducta' : 'Caja de Conducta · CEIP Capitulaciones';
+}
+function ir(dest){
+  if (dest === 'back') { if (history.length > 1) return history.back(); dest = ''; }
+  if (dest === '') { history.pushState(null, '', location.pathname); render(); return; }
+  location.hash = '/' + dest;
+}
+function ponEtapa(e){
+  ETAPA = e; store.set('cc-etapa', e);
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-selected', b.dataset.e === e));
+}
+
+/* ============ IMPRIMIBLES ============ */
+const PIE = '<p class="pie">Caja de Conducta · CEIP Capitulaciones de Santa Fe</p>';
+const IMPR = {
+ termometro: () => `<div class="pr pr-termo"><h1>Mi termómetro de emociones</h1><p class="pr-sub">¿En qué color estoy? ¿Qué hago para bajar?</p>
+  ${[['😡','Muy enfadado','#fecaca','Paro. Voy al rincón de la calma o pido ayuda.'],
+     ['😠','Enfadado','#fed7aa','Enseño mi tarjeta de descanso.'],
+     ['😕','Molesto','#fef08a','Respiro despacio 5 veces.'],
+     ['😊','Tranquilo','#bbf7d0','¡Sigo así!']].map(([c,n,bg,q]) =>
+     `<div class="fila" style="background:${bg}"><span class="cara">${c}</span><span class="nom">${n}</span><span class="que">${q}<br><br>Yo también puedo: ____________________</span></div>`).join('')}${PIE}</div>`,
+ tarjetas: () => `<div class="pr"><h1>Tarjetas para pedir</h1><p class="pr-sub">Recorta por la línea de puntos y plastifica.</p><div class="pr-tarjetas">
+  ${[['✋','Necesito ayuda','#dbeafe'],['⏸️','Necesito un descanso','#ede9fe'],['💧','Necesito agua','#ccfbf1'],['🤫','Necesito silencio','#fef3c7'],['🚻','Necesito ir al baño','#fce7f3'],['💬','Necesito hablar','#dcfce7']]
+    .map(([e,t,bg]) => `<div style="background:${bg}"><span>${e}</span>${t}</div>`).join('')}</div>${PIE}</div>`,
+ normas: () => `<div class="pr pr-lista"><h1>Nuestras normas</h1><p class="pr-sub">Pocas, en positivo y entre todos. Dibuja o pega un pictograma en cada una.</p>
+  ${['Levanto la mano para hablar.','Hablo en voz baja.','Cuido el material.','Trato bien a mis compañeros.','Escucho cuando otro habla.'].map(n =>
+    `<div class="fila"><div class="dib">dibujo</div><div class="txt">${n}</div></div>`).join('')}${PIE}</div>`,
+ primero: () => `<div class="pr"><h1>Primero… después…</h1><p class="pr-sub">Pega un pictograma en cada recuadro.</p>
+  <div class="pr-dos"><div>PRIMERO<small>pega aquí</small></div><div>DESPUÉS<small>pega aquí</small></div></div>${PIE}</div>`,
+ agenda: () => `<div class="pr"><h1>Hoy hacemos…</h1><p class="pr-sub">Pega los pictogramas del día en orden. Tapa o quita cada uno al terminar.</p>
+  <div class="pr-agenda">${[1,2,3,4,5,6].map(n => `<div><b>${n}</b>pega aquí el pictograma</div>`).join('')}</div>${PIE}</div>`,
+ juego: () => `<div class="pr"><h1>Juego del buen comportamiento</h1><p class="pr-sub">Una raya por cada norma que se salta el equipo. Ganan los equipos con menos de 4 rayas.</p>
+  <p class="pr-eti">Normas del juego: 1) ______________ 2) ______________ 3) ______________</p>
+  <table class="alto"><tr><th style="width:28%">Equipo</th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th></tr>
+  ${['','','',''].map((_,i) => `<tr><td><b>Equipo ${i+1}</b></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}</table>
+  <p class="pr-eti">Premio de la semana: ______________________________</p>${PIE}</div>`,
+ abc: () => `<div class="pr"><h1 style="font-size:22pt">Registro ABC</h1><p class="pr-sub">Alumno/a: ______________________ &nbsp; Curso: _______ &nbsp; Semana: __________</p>
+  <table class="alto"><tr><th style="width:14%">Día y hora</th><th>A · ¿Qué pasaba antes?</th><th>B · ¿Qué hizo?</th><th>C · ¿Qué pasó después?</th></tr>
+  ${Array(7).fill('<tr><td></td><td></td><td></td><td></td></tr>').join('')}</table>
+  <p class="pr-eti">¿Qué se repite? ¿Qué consigue con la conducta?</p><div class="pr-campo"></div><div class="pr-campo"></div>${PIE}</div>`,
+ contrato: () => `<div class="pr"><h1>Contrato de conducta</h1><p class="pr-sub">Fecha: ____________ &nbsp; Revisión: cada ____________</p>
+  <p class="pr-eti">Alumno/a:</p><div class="pr-campo"></div>
+  <p class="pr-eti">Me comprometo a… (1 o 2 cosas concretas)</p><div class="pr-campo"></div><div class="pr-campo"></div>
+  <p class="pr-eti">El maestro o la maestra se compromete a…</p><div class="pr-campo"></div>
+  <p class="pr-eti">La familia se compromete a…</p><div class="pr-campo"></div>
+  <p class="pr-eti">Si lo consigo, mi premio será…</p><div class="pr-campo"></div>
+  <table style="margin-top:8mm"><tr><th>Firma del alumno/a</th><th>Firma del maestro/a</th><th>Firma de la familia</th></tr><tr><td style="height:28mm"></td><td></td><td></td></tr></table>${PIE}</div>`,
+ autoinst: () => `<div class="pr"><h1>Antes de empezar, pienso</h1><p class="pr-sub">Lo digo en voz alta, luego en susurro y luego en mi cabeza.</p>
+  <div class="pr-pasos4">${[['🤔','1. ¿Qué tengo que hacer?','Leo bien la tarea'],['🧩','2. ¿Cómo lo hago?','Pienso los pasos'],['👀','3. ¿Lo estoy haciendo bien?','Reviso con calma'],['🎉','4. ¡Lo he conseguido!','Me felicito']]
+    .map(([e,t,s]) => `<div><span>${e}</span>${t}<i>${s}</i></div>`).join('')}</div>${PIE}</div>`,
+ rueda: () => {
+   const ops = ['Hablarlo','Pedir perdón','Turnarnos','Compartir','Contar a 10','Irme a calmarme','Pedir ayuda','Dejarlo pasar'];
+   const cols = ['#fecaca','#fed7aa','#fef08a','#bbf7d0','#a5f3fc','#bfdbfe','#ddd6fe','#fbcfe8'];
+   const R = 150, cx = 160, cy = 160; let seg = '';
+   ops.forEach((o,i) => {
+     const a0 = (i/ops.length)*2*Math.PI - Math.PI/2, a1 = ((i+1)/ops.length)*2*Math.PI - Math.PI/2, am = (a0+a1)/2;
+     const p = a => [cx + R*Math.cos(a), cy + R*Math.sin(a)];
+     const [x0,y0] = p(a0), [x1,y1] = p(a1);
+     seg += `<path d="M${cx},${cy} L${x0.toFixed(1)},${y0.toFixed(1)} A${R},${R} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${cols[i]}" stroke="#333" stroke-width="2"/>`;
+     const tx = cx + R*0.62*Math.cos(am), ty = cy + R*0.62*Math.sin(am);
+     const words = o.split(' '); const mid = Math.ceil(words.length/2);
+     const l1 = words.slice(0,mid).join(' '), l2 = words.slice(mid).join(' ');
+     seg += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700">${l2 ? `<tspan x="${tx.toFixed(1)}" dy="-4">${l1}</tspan><tspan x="${tx.toFixed(1)}" dy="17">${l2}</tspan>` : `<tspan dy="5">${l1}</tspan>`}</text>`;
+   });
+   seg += `<circle cx="${cx}" cy="${cy}" r="28" fill="#fff" stroke="#333" stroke-width="2"/><text x="${cx}" y="${cy+8}" text-anchor="middle" font-size="24">🕊️</text>`;
+   return `<div class="pr"><h1>Rueda de la paz</h1><p class="pr-sub">Cuando tenemos un problema, elegimos una forma de arreglarlo.</p>
+   <svg viewBox="0 0 320 320" style="width:165mm;display:block;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact">${seg}</svg>${PIE}</div>`;
+ }
+};
+function imprimir(clave){
+  const gen = IMPR[clave]; if (!gen) return;
+  $('#imprimible').innerHTML = gen();
+  setTimeout(() => window.print(), 150);
+}
+
+
+
+/* ===== Events ===== */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go],[data-print],.seg button');
+  if (!b) return;
+  if (b.matches('.seg button')) { ponEtapa(b.dataset.e); $('#q').value=''; if (location.hash) ir(''); else render(); return; }
+  if (b.dataset.print) return imprimir(b.dataset.print);
+  ir(b.dataset.go);
+});
+window.addEventListener('hashchange', render);
+window.addEventListener('popstate', render);
+$('#q').addEventListener('input', debounce(() => { if (location.hash) history.pushState(null,'',location.pathname); render(); }, 160));
+$('#btnCrisis').onclick = () => { $('#q').value=''; ir('crisis'); };
+$('#irInicio').onclick = () => { $('#q').value=''; ir(''); };
+const pz = $('#btnPizarra');
+function ponPizarra(on){ document.documentElement.classList.toggle('pizarra', on); pz.setAttribute('aria-pressed', on); store.set('cc-pizarra', on ? '1' : ''); }
+pz.onclick = () => { const on = pz.getAttribute('aria-pressed') !== 'true'; ponPizarra(on); toast(on ? 'Modo pizarra: letra grande' : 'Letra normal'); };
+ponPizarra(store.get('cc-pizarra') === '1');
+
+let promptInst = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInst = e; $('#btnInstalar').hidden = false; });
+$('#btnInstalar').onclick = async () => { if (!promptInst) return; promptInst.prompt(); await promptInst.userChoice; promptInst = null; $('#btnInstalar').hidden = true; };
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+ponEtapa(ETAPA); render();
+</script>
+</body>
+</html>
