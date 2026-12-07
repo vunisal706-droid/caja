@@ -131,7 +131,7 @@ h2.t small{display:block;font-family:var(--body);font-weight:400;font-size:.95re
 .fase h3 .dot{width:14px;height:14px;border-radius:4px;background:var(--fc)}
 .fase h3 small{font-family:var(--body);font-weight:400;font-size:.9rem;color:var(--text-2)}
 .rows{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
-.row{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:13px 14px;min-height:64px;transition:background .2s}
+.row{text-decoration:none;color:inherit;display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:13px 14px;min-height:64px;transition:background .2s}
 .row + .row{border-top:1px solid #e6eaf1}
 .row:hover{background:#f5f7fb}
 .row .strip{width:84px;margin-top:8px}
@@ -367,7 +367,7 @@ footer b{color:var(--text)}
   <div id="vista"></div>
   <footer>
     <b>Caja de Conducta · CEIP Capitulaciones de Santa Fe.</b> Herramientas orientativas para el profesorado. Si una conducta es grave o se repite, coordínate con el equipo directivo y el EOE y aplica los protocolos del centro.<br><br>
-    Inspirada en <i>Trastornos de conducta. Caja de herramientas para Educación Secundaria</i>, de Esther Molina Torres (coord.) y otras autoras, Grupo de Investigación EducaTech XXI (SEJ-666), Universidad de Granada, 2026, <a href="https://educatech21.net/caja-herramientas/" target="_blank" rel="noopener">educatech21.net</a>, licencia CC BY-NC-SA 4.0. Esta versión adapta y reescribe las ideas para Infantil y Primaria y se comparte con la misma licencia, sin fines comerciales.
+    Inspirada en <i>Trastornos de conducta. Caja de herramientas para Educación Secundaria</i>, de Esther Molina Torres (coord.) y otras autoras, Grupo de Investigación EducaTech XXI (SEJ-666), Universidad de Granada, 2026, <a href="https://educatech21.net/caja-herramientas/" target="_blank" rel="noopener">educatech21.net</a>, licencia CC BY-NC-SA 4.0. Más recursos de conducta en <a href="https://www.orientacionandujar.es/" target="_blank" rel="noopener">Orientación Andújar</a>. Esta versión adapta y reescribe las ideas para Infantil y Primaria y se comparte con la misma licencia, sin fines comerciales.
   </footer>
 </div></main>
 <div class="toast" id="toast" role="status"></div>
@@ -715,6 +715,29 @@ const CRISIS = {
 
 
 
+const ENLACES = {
+  p3:[{t:"Estrategias de manejo de conducta en el aula (PDF)",u:"https://www.orientacionandujar.es/wp-content/uploads/2015/09/RECOPILACION-DE-ESTRATEGIAS-DE-MODIFICACI%C3%93N-DE-CONDUCTA-EN-EL-AULA.pdf"}],
+  p14:[{t:"Estrategias de manejo de conducta en el aula (PDF)",u:"https://www.orientacionandujar.es/wp-content/uploads/2015/09/RECOPILACION-DE-ESTRATEGIAS-DE-MODIFICACI%C3%93N-DE-CONDUCTA-EN-EL-AULA.pdf"}],
+  p15:[{t:"Estrategias de manejo de conducta en el aula (PDF)",u:"https://www.orientacionandujar.es/wp-content/uploads/2015/09/RECOPILACION-DE-ESTRATEGIAS-DE-MODIFICACI%C3%93N-DE-CONDUCTA-EN-EL-AULA.pdf"}],
+  p1:[{t:"Recopilatorio de modificación de conducta para profesorado y familias",u:"https://www.orientacionandujar.es/2012/11/07/modificacion-de-conducta-orientaciones-padres-y-familias/"}],
+  p4:[{t:"Recopilatorio de modificación de conducta para profesorado y familias",u:"https://www.orientacionandujar.es/2012/11/07/modificacion-de-conducta-orientaciones-padres-y-familias/"},{t:"Estrategias de manejo de conducta en el aula (PDF)",u:"https://www.orientacionandujar.es/wp-content/uploads/2015/09/RECOPILACION-DE-ESTRATEGIAS-DE-MODIFICACI%C3%93N-DE-CONDUCTA-EN-EL-AULA.pdf"}],
+  p2:[{t:"Recopilatorio de modificación de conducta para profesorado y familias",u:"https://www.orientacionandujar.es/2012/11/07/modificacion-de-conducta-orientaciones-padres-y-familias/"}],
+  p10:[{t:"Recopilatorio de modificación de conducta para profesorado y familias",u:"https://www.orientacionandujar.es/2012/11/07/modificacion-de-conducta-orientaciones-padres-y-familias/"}],
+  i14:[{t:"Economía de fichas con pictogramas de ARASAAC",u:"https://www.orientacionandujar.es/2014/06/24/economia-de-fichas/"}],
+  p18:[{t:"Economía de fichas con pictogramas de ARASAAC",u:"https://www.orientacionandujar.es/2014/06/24/economia-de-fichas/"}],
+  i4:[{t:"Economía de fichas con pictogramas de ARASAAC",u:"https://www.orientacionandujar.es/2014/06/24/economia-de-fichas/"}],
+  i2:[{t:"Material TEACCH de normas y conducta",u:"https://www.orientacionandujar.es/2025/04/09/material-completisimo-teacch-normas-y-conducta-50-pags/"}],
+  i3:[{t:"Material TEACCH de normas y conducta",u:"https://www.orientacionandujar.es/2025/04/09/material-completisimo-teacch-normas-y-conducta-50-pags/"}],
+  p11:[{t:"Orientaciones de los EOE de Córdoba para familias",u:"https://www.orientacionandujar.es/recopilacion-de-materiale-de-modificacion-de-conducta/"}],
+  p19:[{t:"Orientaciones de los EOE de Córdoba para familias",u:"https://www.orientacionandujar.es/recopilacion-de-materiale-de-modificacion-de-conducta/"}],
+  i1:[{t:"Orientaciones de los EOE de Córdoba para familias",u:"https://www.orientacionandujar.es/recopilacion-de-materiale-de-modificacion-de-conducta/"},{t:"Herramientas para gestionar el enfado",u:"https://www.orientacionandujar.es/2019/03/19/herramientas-para-gestionar-el-enfado-de-los-ninos/"}],
+  i13:[{t:"Orientaciones de los EOE de Córdoba para familias",u:"https://www.orientacionandujar.es/recopilacion-de-materiale-de-modificacion-de-conducta/"}],
+  p6:[{t:"Herramientas para gestionar el enfado",u:"https://www.orientacionandujar.es/2019/03/19/herramientas-para-gestionar-el-enfado-de-los-ninos/"}],
+  i9:[{t:"Herramientas para gestionar el enfado",u:"https://www.orientacionandujar.es/2019/03/19/herramientas-para-gestionar-el-enfado-de-los-ninos/"}],
+  ac2:[{t:"Herramientas para gestionar el enfado",u:"https://www.orientacionandujar.es/2019/03/19/herramientas-para-gestionar-el-enfado-de-los-ninos/"}],
+  p5:[{t:"Herramientas para gestionar el enfado",u:"https://www.orientacionandujar.es/2019/03/19/herramientas-para-gestionar-el-enfado-de-los-ninos/"}],
+  i7:[{t:"Herramientas para gestionar el enfado",u:"https://www.orientacionandujar.es/2019/03/19/herramientas-para-gestionar-el-enfado-de-los-ninos/"}]
+};
 const FASES = {
   prevenir:{n:'Prevenir', c:'var(--prevenir)', t:'var(--prevenir-t)', d:'Antes de que pase', i:0},
   entender:{n:'Entender', c:'var(--entender)', t:'var(--entender-t)', d:'Saber por qué lo hace', i:1},
@@ -809,6 +832,7 @@ function vFicha(id){
       ${f.evita ? `<div><h2 class="lab">Evita</h2><ul class="evita">${f.evita.map(p => `<li>${icon('x')}<span>${esc(p)}</span></li>`).join('')}</ul></div>` : ''}
       ${f.recursos ? `<div><h2 class="lab">Para leer en clase</h2><div class="recursos">${esc(f.recursos)}</div></div>` : ''}
       ${f.print ? `<div class="acciones"><button class="btn btn-f" data-print="${f.print}">${icon('printer')} Imprimir el material</button></div>` : ''}
+      ${(ENLACES[f.id]||[]).length ? `<div><h2 class="lab">Para saber más</h2><div class="rel">${ENLACES[f.id].map(l => `<a class="row" style="${fv(f.fase)}" href="${l.u}" target="_blank" rel="noopener"><span class="ri">${icon('book')}</span><span><b>${esc(l.t)}</b><span class="c">Orientación Andújar · se abre en otra pestaña</span></span><span class="meta">${icon('chev')}</span></a>`).join('')}</div></div>` : ''}
       ${rel.length ? `<div><h2 class="lab">También te puede servir</h2><div class="rel">${rel.map(r => row(r)).join('')}</div></div>` : ''}
     </div>
   </article>`;
@@ -1008,7 +1032,7 @@ $('#btnInstalar').onclick = async () => { if (!promptInst) return; promptInst.pr
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 ponEtapa(ETAPA); render();
-if (!store.get('cc-nov-4')) { store.set('cc-nov-4','1'); setTimeout(() => toast('Novedad: nuevo apartado Aula de convivencia'), 900); }
+if (!store.get('cc-nov-5')) { store.set('cc-nov-5','1'); setTimeout(() => toast('Novedad: enlaces «Para saber más» en las fichas'), 900); }
 </script>
 </body>
 </html>
