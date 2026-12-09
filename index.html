@@ -667,7 +667,130 @@ const FICHAS = [
  cuando:'Para organizar el aula en el Plan de Convivencia.',
  clave:'En Andalucía la regula la Orden de 20 de junio de 2011 (artículo 8): atención educativa, no solo vigilar.',
  pasos:['El Plan de Convivencia debe recoger sus normas: criterios para enviar alumnado, profesorado, horario, lugar y material.','Debe incluir actuaciones que ayuden al alumno a reflexionar y a reconocer su responsabilidad.','Se implica al tutor o tutora y al Equipo de Orientación.','Si se usa como corrección, decide la dirección con audiencia a la familia y se registra en Séneca.','Por sí sola no reduce los conflictos: funciona si va unida a prevención (recreos organizados, seguimiento).'],
- tags:'normativa orden 2011 plan de convivencia seneca legal',rel:['ac1','ac9']}
+ tags:'normativa orden 2011 plan de convivencia seneca legal',rel:['ac1','ac9']},
+/* ---------- INFANTIL (ampliación) ---------- */
+{id:'i15',e:'inf',t:'Grita y no escucha',ic:'volume',c:'orange',
+ cuando:'Habla a gritos, no atiende cuando le hablas o sube el volumen de todo el grupo.',
+ clave:'Baja tú el volumen: acércate, agáchate y habla bajito.',
+ pasos:['Acércate y ponte a su altura antes de hablarle.','Di su nombre y espera a que te mire.','Da una sola orden corta y en voz baja.','Usa una señal fija para pedir silencio (mano arriba, palmas, canción).','Elogia en cuanto baje la voz.'],
+ evita:['Gritar más fuerte que él para que te oiga.','Dar órdenes desde la otra punta de la clase.'],
+ frase:'Mírame. Ahora hablamos bajito, como un ratón.',
+ tags:'gritos ruido voz alta no escucha no atiende volumen',rel:['i10','i4']},
+{id:'i16',e:'inf',t:'Se escapa o sale corriendo',ic:'door',c:'red',
+ cuando:'Sale de la clase, se escapa en las filas o echa a correr en el patio o en las salidas.',
+ clave:'Primero su seguridad; después, anticipar y dar un sitio claro donde estar.',
+ pasos:['Ve tras él con calma, sin perseguirle a la carrera ni gritar.','Avisa a otro adulto para que se quede con el grupo.','Anticipa los momentos de riesgo: filas, cambios, salidas.','Dale un papel en la fila: ir de la mano del maestro o llevar algo.','Revisa puertas y cancelas, y anota cuándo pasa para buscar la causa.'],
+ evita:['Convertirlo en un juego de pillar.','Dejar al grupo solo para ir a buscarle.'],
+ frase:'Tu sitio es aquí, a mi lado. Vamos juntos.',
+ tags:'escapa huye sale corriendo fuga puerta fila seguridad',rel:['i2','i3']},
+{id:'i17',e:'inf',t:'Celos y llamar la atención',ic:'megaphone',c:'violet',
+ cuando:'Molesta cuando atiendes a otro, se pone de bebé o cambia tras un hermanito.',
+ clave:'Dale atención antes de que la pida: momentos solo para él.',
+ pasos:['Regálale un minuto especial al día: saludo, encargo o charla corta.','Pon nombre a lo que siente: «Te enfadas cuando ayudo a Lucía».','Atiende la conducta buena y deja pasar lo pequeño.','Habla con la familia si hay un cambio en casa (hermano, mudanza).'],
+ evita:['Compararle con otros niños.','Reñirle por sentir celos.'],
+ frase:'Ahora ayudo a Lucía y después vengo contigo.',
+ tags:'celos atencion hermano bebe envidia',rel:['i4','i12']},
+{id:'i18',e:'inf',t:'Juega solo o se aísla',ic:'users',c:'teal',
+ cuando:'Siempre está solo en el patio o en los rincones, o no se relaciona.',
+ clave:'Acércale al grupo poco a poco, con juegos cortos y guiados.',
+ pasos:['Observa primero: si está a gusto solo o si quiere entrar y no sabe.','Busca un compañero tranquilo y proponles un juego sencillo de dos.','Dale un papel en el juego que le haga sentirse seguro.','Enseña frases para entrar a jugar: «¿Puedo jugar?».','Si dura mucho o le ves triste, coméntalo con el Equipo de Orientación.'],
+ evita:['Obligarle a jugar con todo el grupo de golpe.','Hablar de su timidez delante de otros.'],
+ frase:'¿Jugamos los tres? Tú llevas la pelota.',
+ tags:'solo aislado timido patio no juega amigos',rel:['i8','i12']},
+{id:'i19',e:'inf',t:'No recoge ni sigue las órdenes',ic:'checklist',c:'amber',
+ cuando:'Hace como que no oye, sigue jugando o deja todo tirado.',
+ clave:'Órdenes cortas, de una en una, y ayudar a cumplirlas.',
+ pasos:['Acércate y da una orden corta: «Guarda los coches en la caja».','Enseña con el gesto o hazlo con él la primera vez.','Avisa antes con la canción o el reloj de recoger.','Elogia en cuanto empiece, aunque no termine.','Usa el «Primero… después…» si se resiste.'],
+ evita:['Encadenar varias órdenes seguidas.','Recoger tú por él para acabar antes.'],
+ frase:'Primero recogemos, después salimos al patio.',
+ tags:'recoger ordenes no obedece desobedece no hace caso',rel:['i3','i10']},
+/* ---------- PRIMARIA (ampliación) ---------- */
+{id:'p21',e:'pri',t:'Se niega a trabajar o desafía',ic:'ban',c:'violet',
+ cuando:'Dice «no lo hago», cruza los brazos o te reta delante de la clase.',
+ clave:'No entres en el pulso: dale tiempo, opciones y una salida digna.',
+ pasos:['Acércate y habla en privado, en voz baja.','Ofrece dos opciones: «¿Empiezas por la primera o por la tercera?».','Rebaja la tarea: «Haz solo estas dos».','Dale un tiempo y vete: «Vuelvo en dos minutos».','Si no hay cambio, aplica la consecuencia acordada sin discutir, y hablad después.'],
+ evita:['Discutir delante del grupo.','Amenazas que luego no puedes cumplir.'],
+ frase:'Tú decides: empiezas por esta o por esta. Vuelvo enseguida.',
+ tags:'desafia reta se niega no trabaja oposicion no quiere',rel:['p13','p7']},
+{id:'p22',e:'pri',t:'Insultos y palabrotas',ic:'chat',c:'red',
+ cuando:'Insulta a un compañero o al maestro, o suelta palabrotas en clase.',
+ clave:'Corta con calma y en privado; después, reparar el daño.',
+ pasos:['Corta enseguida con una frase breve y sin gritar.','Atiende primero a quien ha recibido el insulto.','Habla después a solas con quien insultó: qué pasó y qué sentía.','Pide que repare el daño (disculpa, gesto o acuerdo).','Si se repite, registra y avisa a la familia según el Plan de Convivencia.'],
+ evita:['Responder con ironía o con otro insulto.','Exigir una disculpa en caliente delante de todos.'],
+ frase:'Aquí no nos hablamos así. Luego lo arreglamos.',
+ tags:'insulto palabrotas tacos falta de respeto ofende',rel:['p16','p10']},
+{id:'p23',e:'pri',t:'Pelea en clase: qué hacer en el momento',ic:'alert',c:'red',
+ cuando:'Dos alumnos se pegan o están a punto de llegar a las manos.',
+ clave:'Separa, protege y calma. Las explicaciones, después.',
+ pasos:['Da una orden clara y fuerte: «¡Alto! Separaos».','Coloca tu cuerpo entre los dos y aparta al resto del grupo.','Manda a alguien de confianza a pedir ayuda a Dirección.','Lleva a cada uno a un sitio distinto a calmarse.','Cuando estén tranquilos, escúchales por separado y después juntos con la rueda de la paz.'],
+ evita:['Meterte en medio sin pedir ayuda si son mayores o hay objetos.','Buscar culpables en ese momento.'],
+ frase:'¡Alto! Tú aquí y tú allí. Ahora respiramos.',
+ tags:'pelea pegar golpes agresion manos violencia',rel:['p10','p2']},
+{id:'p24',e:'pri',t:'No para quieto e interrumpe (TDAH)',ic:'activity',c:'orange',
+ cuando:'Se levanta, juega con todo, habla sin turno y le cuesta terminar.',
+ clave:'No es mala voluntad: necesita movimiento permitido y tareas cortas.',
+ pasos:['Siéntale cerca de ti y lejos de ventanas y puertas.','Divide la tarea en trozos cortos con una marca de «hecho».','Dale encargos con movimiento: repartir, borrar la pizarra, llevar algo.','Usa una señal secreta para avisarle sin nombrarle.','Elogia cada trozo terminado.'],
+ evita:['Quitarle el recreo o la educación física.','Llamarle la atención delante de todos a cada momento.'],
+ frase:'Termina estas tres y me lo enseñas.',
+ tags:'tdah hiperactivo inquieto se levanta interrumpe no para atencion',rel:['p12','p15']},
+{id:'p25',e:'pri',t:'Sospecha de acoso: primeros pasos',ic:'eye',c:'red',
+ cuando:'Un alumno sufre burlas, golpes o aislamiento repetidos por parte de otros.',
+ clave:'Ante la duda, comunícalo: el protocolo de acoso lo abre Dirección.',
+ pasos:['Escucha a quien lo cuenta, créele y agradéceselo.','Protégele ya: vigilancia en recreo, filas y cambios de clase.','Anota lo que has visto u oído, con fechas.','Comunícalo enseguida a Dirección, que abrirá el protocolo.','No hagas un careo entre la víctima y quien acosa.'],
+ evita:['Quitarle importancia: «Son cosas de niños».','Investigar por tu cuenta o resolverlo con un careo.'],
+ frase:'Has hecho bien en contármelo. Te vamos a ayudar.',
+ tags:'acoso bullying burlas aislamiento protocolo victima',rel:['p19','p10']},
+{id:'p26',e:'pri',t:'Baja tolerancia a la frustración',ic:'zap',c:'amber',
+ cuando:'Rompe la hoja, llora o abandona en cuanto algo le sale mal o pierde.',
+ clave:'Enseña que equivocarse es parte de aprender, y celebra el esfuerzo.',
+ pasos:['Pon nombre a lo que siente: «Te frustra que no salga».','Propón una pausa corta o una respiración antes de seguir.','Divide la tarea y empieza por algo que sí le salga.','Elogia el esfuerzo y la constancia, no solo el resultado.','Practica en juegos donde se pierde: ganar y perder con calma.'],
+ evita:['Hacerle la tarea para que no se frustre.','Frases como «Eso es muy fácil».'],
+ frase:'Todavía no te sale. Vamos paso a paso.',
+ tags:'frustracion llora abandona pierde rompe se rinde',rel:['p8','p6']},
+{id:'p27',e:'pri',t:'Miente o coge cosas',ic:'search',c:'violet',
+ cuando:'Niega lo que ha hecho o aparecen cosas de otros entre sus pertenencias.',
+ clave:'Busca el motivo y facilita que diga la verdad sin humillarle.',
+ pasos:['Habla a solas y con calma, sin interrogatorios.','Haz fácil la verdad: «Si me lo cuentas, lo arreglamos juntos».','Pide que devuelva o repare, sin exponerle ante la clase.','Pregúntate qué necesita: atención, miedo al castigo, necesidad material.','Si se repite, avisa a la familia y al tutor o tutora.'],
+ evita:['Registrar mochilas delante de todos.','Llamarle mentiroso o ladrón.'],
+ frase:'Sé que a veces cuesta decir la verdad. Te ayudo a arreglarlo.',
+ tags:'mentir mentira robar coger cosas quitar objetos',rel:['p1','p19']},
+{id:'p28',e:'pri',t:'Recién llegado sin español',ic:'school',c:'teal',
+ cuando:'Llega un alumno que no habla español y se bloquea, se aísla o se porta mal.',
+ clave:'Mucha conducta es no entender: imágenes, rutinas y un compañero guía.',
+ pasos:['Asígnale un compañero guía que le acompañe los primeros días.','Usa pictogramas y gestos para las rutinas y las normas.','Enséñale primero las frases básicas: baño, agua, ayuda, no entiendo.','Dale tareas que pueda hacer: copiar, colorear, contar, emparejar.','Usa el traductor del móvil con la familia y busca un mediador si hace falta.'],
+ evita:['Interpretar el silencio como desinterés o mala conducta.','Dejarle sin tarea porque «no entiende».'],
+ frase:'Él es tu compañero. Te ayuda.',
+ tags:'inmigrante extranjero nuevo idioma no habla espanol recien llegado',rel:['p15','p3']},
+{id:'p29',e:'pri',t:'La clase entera desbordada',ic:'volume',c:'blue',
+ cuando:'El grupo está fuera de control: ruido, gente levantada, nadie escucha.',
+ clave:'Para y reinicia: corta la actividad, baja el ritmo y vuelve a empezar.',
+ pasos:['Para todo con tu señal de silencio y espera quieto, sin gritar.','Pide algo físico y sencillo: «Todos sentados, manos encima de la mesa».','Haz 1 minuto de calma: respirar, cerrar los ojos o una pausa activa.','Recuerda solo una norma y retoma con una tarea corta y clara.','Al final, revisad juntos qué pasó y qué haréis la próxima vez.'],
+ evita:['Gritar por encima del ruido.','Castigos a todo el grupo por lo que hicieron unos pocos.'],
+ frase:'Paramos. Manos encima de la mesa. Respiramos.',
+ tags:'clase descontrol ruido grupo alborotada caos reiniciar',rel:['p4','p12']},
+{id:'p30',e:'pri',t:'Hablar con la familia en una situación difícil',ic:'users',c:'green',
+ cuando:'Tienes que contar a la familia algo delicado sobre la conducta de su hijo o hija.',
+ clave:'Empieza por lo bueno y busca un objetivo común, no culpables.',
+ pasos:['Prepara datos concretos: qué pasa, cuándo y qué habéis probado.','Empieza con algo positivo de su hijo o hija.','Describe hechos, no etiquetas: «Ha empujado tres veces», no «Es agresivo».','Escucha su versión y pregunta qué funciona en casa.','Acordad una o dos cosas y una fecha para volver a hablar.'],
+ evita:['Reunirte en caliente, justo después del problema.','Hablar en la puerta o delante de otros.'],
+ frase:'Queremos lo mismo: que le vaya bien. ¿Cómo lo hacemos juntos?',
+ tags:'familia padres reunion tutoria comunicar entrevista',rel:['p19','p11']},
+/* ---------- PARA EL PROFESORADO ---------- */
+{id:'d1',e:'doc',t:'Después de un día malo: cuidarte',ic:'heart',c:'teal',
+ cuando:'Sales de clase agotado, enfadado o pensando que no puedes con el grupo.',
+ clave:'No es un fracaso tuyo: la conducta difícil cansa a cualquiera. Cuidarte también es parte del trabajo.',
+ pasos:['Cuéntalo a un compañero de confianza: no te lo quedes dentro.','Anota una cosa que haya salido bien hoy, aunque sea pequeña.','Separa a la persona de la conducta: mañana es otro día para ese alumno y para ti.','Elige solo una cosa que cambiar mañana, no todo a la vez.','Desconecta al salir: algo que te guste, sin corregir ni pensar en clase.'],
+ evita:['Pensar que eres el único al que le pasa.','Callártelo durante semanas.'],
+ frase:'Hoy ha sido duro. Mañana pruebo una cosa nueva.',
+ tags:'profesor maestro cansado agotado estres cuidarse bienestar docente',rel:['d2']},
+{id:'d2',e:'doc',t:'Pedir ayuda: a quién y cómo',ic:'clipboard',c:'blue',
+ cuando:'Has probado varias cosas y la conducta sigue, o no sabes qué hacer.',
+ clave:'Pedir ayuda es lo profesional. Cuanto antes, mejor.',
+ pasos:['Habla con la tutora o el tutor y con el equipo de ciclo: qué ven ellos.','Lleva datos: registro ABC, fechas y qué has probado.','Pide que el Equipo de Orientación observe la clase o al alumno.','Avisa a Dirección si hay riesgo, agresiones o posible acoso.','Acordad un plan común con fecha de revisión, y la familia informada.'],
+ evita:['Esperar a que la situación sea muy grave.','Ir sin datos: «Es que no para».'],
+ frase:'He probado esto y no funciona. ¿Lo vemos juntos?',
+ tags:'ayuda orientacion direccion equipo apoyo derivar profesor maestro docente',rel:['p1','d1']}
+
 
 ];
 
@@ -681,19 +804,32 @@ const SITUACIONES = {
   {t:'Grupo alborotado',ic:'volume',c:'orange',f:['i10','i8','i4']},
   {t:'No espera su turno',ic:'hourglass',c:'amber',f:['i11','i6','i14']},
   {t:'Llora al entrar',ic:'door',c:'violet',f:['i13','i2','i12']},
-  {t:'Se enfada muy rápido',ic:'zap',c:'red',f:['i9','i5','i1']}
+  {t:'Se enfada muy rápido',ic:'zap',c:'red',f:['i9','i5','i1']},
+  {t:'Grita y no escucha',ic:'volume',c:'orange',f:['i15','i10','i4']},
+  {t:'Se escapa',ic:'door',c:'red',f:['i16','i2','i3']},
+  {t:'Tiene celos',ic:'megaphone',c:'violet',f:['i17','i4','i12']},
+  {t:'Juega solo',ic:'users',c:'teal',f:['i18','i8','i12']},
+  {t:'No recoge',ic:'checklist',c:'amber',f:['i19','i3','i10']},
+  {t:'Necesito ayuda yo',ic:'heart',c:'teal',f:['d2','d1']}
  ],
  pri:[
   {t:'Explota o se descontrola',ic:'flame',c:'red',f:['p2','p6','p5']},
-  {t:'Desafía o no obedece',ic:'ban',c:'violet',f:['p1','p13','p9']},
+  {t:'Desafía o no obedece',ic:'ban',c:'violet',f:['p21','p1','p13']},
   {t:'Contesta mal al maestro',ic:'chat',c:'violet',f:['p14','p13','p16']},
   {t:'No quiere trabajar',ic:'filex',c:'amber',f:['p7','p18','p20']},
   {t:'Molesta para llamar la atención',ic:'megaphone',c:'pink',f:['p9','p14','p18']},
-  {t:'No para quieto',ic:'activity',c:'orange',f:['p12','p15','p8']},
-  {t:'Peleas entre compañeros',ic:'users',c:'teal',f:['p10','p16','p3']},
+  {t:'No para quieto',ic:'activity',c:'orange',f:['p24','p12','p15']},
+  {t:'Peleas entre compañeros',ic:'users',c:'teal',f:['p23','p10','p16']},
   {t:'Problemas en el recreo',ic:'sun',c:'green',f:['p17','p10','p16']},
-  {t:'La clase entera alborotada',ic:'volume',c:'blue',f:['p4','p3','p12']},
-  {t:'Es muy impulsivo',ic:'zap',c:'green',f:['p8','p6','p7']}
+  {t:'La clase entera alborotada',ic:'volume',c:'blue',f:['p29','p4','p3']},
+  {t:'Es muy impulsivo',ic:'zap',c:'green',f:['p8','p6','p7']},
+  {t:'Insulta o dice palabrotas',ic:'chat',c:'red',f:['p22','p16','p14']},
+  {t:'Puede haber acoso',ic:'eye',c:'red',f:['p25','p19','p10']},
+  {t:'Se frustra enseguida',ic:'zap',c:'amber',f:['p26','p8','p6']},
+  {t:'Miente o coge cosas',ic:'search',c:'violet',f:['p27','p1','p19']},
+  {t:'Acaba de llegar sin español',ic:'school',c:'teal',f:['p28','p15','p3']},
+  {t:'Hablar con la familia',ic:'users',c:'green',f:['p30','p19','p11']},
+  {t:'Necesito ayuda yo',ic:'heart',c:'teal',f:['d2','d1']}
  ],
  ac:[
   {t:'Llega muy alterado',ic:'flame',c:'red',f:['ac2','ac3','ac8']},
@@ -748,7 +884,10 @@ const FASE_DE = {i1:'actuar',i2:'prevenir',i3:'prevenir',i4:'prevenir',i5:'calma
   p1:'entender',p2:'actuar',p3:'prevenir',p4:'prevenir',p5:'calmar',p6:'entender',p7:'prevenir',p8:'prevenir',p9:'prevenir',p10:'calmar',p11:'calmar',p12:'prevenir',
   i9:'calmar',i10:'prevenir',i11:'prevenir',i12:'prevenir',i13:'prevenir',i14:'prevenir',
   p13:'prevenir',p14:'actuar',p15:'prevenir',p16:'calmar',p17:'prevenir',p18:'prevenir',p19:'entender',p20:'prevenir',
-  ac1:'actuar',ac2:'calmar',ac3:'calmar',ac4:'calmar',ac5:'prevenir',ac6:'prevenir',ac7:'prevenir',ac8:'calmar',ac9:'entender',ac10:'entender',ac11:'prevenir',ac12:'entender'};
+  ac1:'actuar',ac2:'calmar',ac3:'calmar',ac4:'calmar',ac5:'prevenir',ac6:'prevenir',ac7:'prevenir',ac8:'calmar',ac9:'entender',ac10:'entender',ac11:'prevenir',ac12:'entender',
+  i15:'actuar',i16:'actuar',i17:'prevenir',i18:'prevenir',i19:'actuar',
+  p21:'actuar',p22:'actuar',p23:'actuar',p24:'prevenir',p25:'entender',p26:'calmar',p27:'entender',p28:'prevenir',p29:'actuar',p30:'entender',
+  d1:'calmar',d2:'entender'};
 FICHAS.forEach(f => f.fase = FASE_DE[f.id]);
 
 const $ = s => document.querySelector(s);
@@ -762,7 +901,7 @@ const store = { get:k => { try { return localStorage.getItem(k); } catch(e){ ret
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = 'none', 4200); }
 
 let ETAPA = ['inf','pri','ac'].includes(store.get('cc-etapa')) ? store.get('cc-etapa') : 'pri';
-const nomEtapa = e => e === 'inf' ? 'Infantil' : e === 'ac' ? 'Aula de convivencia' : 'Primaria';
+const nomEtapa = e => e === 'inf' ? 'Infantil' : e === 'ac' ? 'Aula de convivencia' : e === 'doc' ? 'Para el profesorado' : 'Primaria';
 
 function strip(fase, labels){
   const k = FASES[fase].i;
@@ -780,7 +919,7 @@ function row(f, extra=''){
 /* ===== Views ===== */
 function vInicio(){
   const sit = SITUACIONES[ETAPA];
-  const lista = FICHAS.filter(f => f.e === ETAPA);
+  const lista = FICHAS.filter(f => f.e === ETAPA || (f.e === 'doc' && ETAPA !== 'ac'));
   const grupos = Object.keys(FASES).map(k => [k, lista.filter(f => f.fase === k)]).filter(([,l]) => l.length);
   return `
   <h2 class="t">${ETAPA==='ac' ? 'Aula de convivencia' : '¿Qué está pasando?'}<small>${ETAPA==='ac' ? 'Recreo de 12:00 a 12:30. Toca lo que pasa hoy y verás qué hacer.' : 'Toca la situación y verás qué probar primero.'}</small></h2>
@@ -1032,7 +1171,7 @@ $('#btnInstalar').onclick = async () => { if (!promptInst) return; promptInst.pr
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 ponEtapa(ETAPA); render();
-if (!store.get('cc-nov-5')) { store.set('cc-nov-5','1'); setTimeout(() => toast('Novedad: enlaces «Para saber más» en las fichas'), 900); }
+if (!store.get('cc-nov-6')) { store.set('cc-nov-6','1'); setTimeout(() => toast('Novedad: 17 fichas nuevas (acoso, peleas, insultos, frustración…) y fichas para cuidarte tú'), 900); }
 </script>
 </body>
 </html>

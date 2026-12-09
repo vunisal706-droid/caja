@@ -1,4 +1,4 @@
-const CACHE = 'caja-conducta-v7';
+const CACHE = 'caja-conducta-v8';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png','./logo.jpg',
   './fonts/barlow-condensed-latin-600-normal.woff2','./fonts/barlow-condensed-latin-700-normal.woff2','./fonts/barlow-condensed-latin-800-normal.woff2',
   './fonts/atkinson-hyperlegible-latin-400-normal.woff2','./fonts/atkinson-hyperlegible-latin-700-normal.woff2',
